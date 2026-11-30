@@ -7,18 +7,17 @@
 #include "entity.h"
 
 // BulletPatterns
-#include "straightdown.h"
-#include "spiral.h"
+#include "straight.h"
+//#include "spiral.h"
 
 class Enemy : public Entity {
 private:
 	ID2D1SolidColorBrush* brush{};
 
 	// BulletPatterns
-	StraightDown straightDown;
-	Spiral spiral;
-	float angleIncrement{ 50.0f };
-	float angleIncrementOffset{ 0.0f };
+	Straight straightRight;
+	Straight straightLeft;
+	//Spiral spiral;
 
 public:
 	Enemy(Vector2 position,
@@ -30,6 +29,8 @@ public:
 
 	// Attack sequences
 	void TestAttack_1(float deltaTime);
+	void TestAttack_2(float deltaTime);
+	void TestAttack_3(float deltaTime);
 
 	void Update(float deltaTime) override;
 	void Render() override;

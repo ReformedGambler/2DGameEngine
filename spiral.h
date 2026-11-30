@@ -1,9 +1,10 @@
 #ifndef GAMEENGINE_SPIRAL_H
 #define GAMEENGINE_SPIRAL_H
 
-#include "bulletpatterns.h"
+#include "bp_utilities.h"
 
-class Spiral : public BulletPatterns {
+/*
+class Spiral {
 public:
 	// Overloading
 	void Once(
@@ -35,5 +36,6 @@ public:
 		float secondsInterval
 	);
 };
+*/
 
 #endif

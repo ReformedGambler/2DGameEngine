@@ -1,5 +1,6 @@
 #include "spiral.h"
 
+/*
 // Overloading
 void Spiral::Once(
 	std::vector<Bullet>& bullets,
@@ -85,3 +86,4 @@ void Spiral::Update(
 	}
 	EraseBullet(bullets, secondsInterval, deltaTime);
 }
+*/

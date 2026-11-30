@@ -19,6 +19,7 @@ Enemy::Enemy(
 	);
 }
 
+/*
 void Enemy::TestAttack_1(float deltaTime) {
 	spiral.Continuous(
 		deltaTime,
@@ -34,9 +35,52 @@ void Enemy::TestAttack_1(float deltaTime) {
 	spiral.Update(deltaTime, spiral.bullets, 1.0f);
 	angleIncrement += angleIncrementOffset;
 }
+*/
+
+void Enemy::TestAttack_2(float deltaTime) {
+	straightRight.SpawnOneContinuously(
+		straightRight.bullets,
+		position,
+		hitboxSize,
+		Vector2(2.5f, 2.5f),
+		Vector2(0.0f, 0.0f),
+		0.5f,
+		deltaTime,
+		straightRight.shootTimer,
+		200.0f
+	);
+	straightRight.Update_lifetime(
+		straightRight.bullets,
+		2.0f,
+		deltaTime,
+		Vector2(1.0f, 0.0f)
+	);
+}
+
+void Enemy::TestAttack_3(float deltaTime) {
+	straightLeft.SpawnMultipleContinuously(
+		straightLeft.bullets,
+		position,
+		hitboxSize,
+		Vector2(2.5f, 2.5f),
+		Vector2(0.0f, 0.0f),
+		0.5f,
+		deltaTime,
+		straightLeft.shootTimer,
+		200.0f,
+		5
+	);
+	straightLeft.Update_offscreen(
+		straightLeft.bullets,
+		2.0f,
+		deltaTime, 
+		Vector2(-1.0f, 0.0f));
+}
 
 void Enemy::Update(float deltaTime) {
-	TestAttack_1(deltaTime);
+	//TestAttack_1(deltaTime);
+	TestAttack_2(deltaTime);
+	TestAttack_3(deltaTime);
 }
 
 void Enemy::Render() {
@@ -45,7 +89,13 @@ void Enemy::Render() {
 
 void Enemy::DebugRender() {
 	// Render each bullet of spiral's hitbox
-	for (auto& bullet : spiral.bullets) {
+	/*for (auto& bullet : spiral.bullets) {
+		bullet.DebugRender();
+	}*/
+	for (auto& bullet : straightRight.bullets) {
+		bullet.DebugRender();
+	}
+	for (auto& bullet : straightLeft.bullets) {
 		bullet.DebugRender();
 	}
 

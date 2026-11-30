@@ -10,13 +10,14 @@
 class Bullet {
 public:
 	Microsoft::WRL::ComPtr<ID2D1SolidColorBrush> brush{ nullptr };
-
+	
 	Vector2 position;
 	Vector2 hitboxSize;
 	float maxSpeed;
 	float damage;
 	float velocityX{};
 	float velocityY{};
+	float lifetime{};
 
 	Bullet(Vector2 position,
 		   Vector2 hitboxSize,

@@ -24,12 +24,12 @@ add_executable(2DGameEngine WIN32
   enemy.h
   bullet.cpp
   bullet.h
-  bulletpatterns.cpp
-  bulletpatterns.h
-  straightdown.cpp
-  straightdown.h
-  spiral.cpp
-  spiral.h
+  bp_utilities.cpp
+  bp_utilities.h
+  straight.cpp
+  straight.h
+  #spiral.cpp
+  #spiral.h
   physics.cpp
   physics.h
   collision.cpp
