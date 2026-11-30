@@ -20,7 +20,7 @@ public:
 	const float accelerationX{ 800.0f };
 	const float decelerationX{ 400.0f };
 	const float accelerationY{ 5.0f };
-	const float decelerationY{ 750.0f };
+	const float decelerationY{ 650.0f };
 
 	const float maxFlightSpeed{ 250.0f };
 	const float maxFallSpeed{ 300.0f };

@@ -16,7 +16,11 @@ void PlayerMovement::KeyboardInput(float deltaTime, Player& player) {
 	}
 	if (!flying) {
 		// When to apply gravity (when not pressing space)
-		Gravity::ApplyGravity(deltaTime, player);
+		player.velocityY = Physics::ApplyGravity(
+								player.velocityY,
+								player.gravity,
+								deltaTime
+							);
 	}
 	if (GetAsyncKeyState('A')) {
 		moveX -= 1.0f;
@@ -66,6 +70,8 @@ void PlayerMovement::KeyboardInput(float deltaTime, Player& player) {
 	player.position.y += player.velocityY * deltaTime;
 }
 
+/*
 void Gravity::ApplyGravity(float deltaTime, Player& player) {
 	player.velocityY += player.gravity * deltaTime;
 }
+*/
