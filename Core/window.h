@@ -2,7 +2,7 @@
 #define GAMEENGINE_WINDOW_H
 
 #include <Windows.h>
-#include "renderer.h"
+#include "Core/renderer.h"
 
 inline int systemWidth{ GetSystemMetrics(SM_CXSCREEN) };
 inline int systemHeight{ GetSystemMetrics(SM_CYSCREEN) };

@@ -1,9 +1,9 @@
 #ifndef GAMEENGINE_BULLET_H
 #define GAMEENGINE_BULLET_H
 
-#include "vector2.h"
-#include "window.h"		// For IsOffScreen()
-#include "renderer.h"
+#include "Vector/vector2.h"
+#include "Core/window.h"		// For IsOffScreen()
+#include "Core/renderer.h"
 
 #include <wrl/client.h>
 

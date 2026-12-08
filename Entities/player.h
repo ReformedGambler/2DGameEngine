@@ -6,8 +6,8 @@
 #include <vector>
 #include <algorithm>
 
-#include "entity.h"
-#include "playermovement.h"
+#include "Entities/entity.h"
+#include "Entities/playermovement.h"
 
 class Player : public Entity {
 private:
@@ -27,10 +27,10 @@ public:
 	const float gravity{ 500.0f };
 
 	Player(Vector2 position,
-		   Vector2 hitboxSize,
-		   float maxSpeed,
-		   float health,
-		   float damage
+		Vector2 hitboxSize,
+		float maxSpeed,
+		float health,
+		float damage
 	);
 
 	void MouseInput();

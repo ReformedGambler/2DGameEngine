@@ -2,7 +2,7 @@
 #define GAMEENGINE_RENDERER_H
 
 #include <d2d1.h>
-#include "update.h"
+#include "Core/update.h"
 
 class Player;
 class Enemy;

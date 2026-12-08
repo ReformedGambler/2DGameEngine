@@ -4,12 +4,12 @@
 #include <vector>
 #include <cmath>
 
-#include "entity.h"
-#include "collision.h"
+#include "Entities/entity.h"
+#include "Collision/collision.h"
 
 // BulletPatterns
-#include "straight.h"
-//#include "spiral.h"
+#include "Bullets/straight.h"
+//#include "Bullets/spiral.h"
 
 class Player;
 
@@ -25,11 +25,11 @@ private:
 
 public:
 	Enemy(
-		  Vector2 position,
-		  Vector2 hitboxSize,
-		  float maxSpeed,
-		  float health,
-		  float damage
+		Vector2 position,
+		Vector2 hitboxSize,
+		float maxSpeed,
+		float health,
+		float damage
 	);
 
 	// Attack sequences

@@ -1,4 +1,4 @@
-#include "enemy.h"
+#include "Entities/enemy.h"
 
 Enemy::Enemy(
 	Vector2 position,
@@ -8,10 +8,10 @@ Enemy::Enemy(
 	float damage)
 	:
 	Entity(position,
-		   hitboxSize,
-		   maxSpeed,
-		   health,
-		   damage) {
+		hitboxSize,
+		maxSpeed,
+		health,
+		damage) {
 	// Initialize brush to solid red brush
 	renderTarget->CreateSolidColorBrush(
 		D2D1::ColorF(D2D1::ColorF::Red),
@@ -82,12 +82,12 @@ void Enemy::Update(float deltaTime, Player* player) {
 	TestAttack_2(deltaTime);
 	for (auto& bullet : straightRight.bullets) {
 		if (Collision::AABBCheck(player, bullet)) {
-			OutputDebugStringW(L"Dead\n");
+			OutputDebugStringW(L"Player <-> StraightRight bullet!\n");
 		}
 	}
 	for (auto& bullet : straightLeft.bullets) {
 		if (Collision::AABBCheck(player, bullet)) {
-			OutputDebugStringW(L"Dead\n");
+			OutputDebugStringW(L"Player <-> StraightLeft bullet!\n");
 		}
 	}
 }

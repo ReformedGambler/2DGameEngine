@@ -1,7 +1,7 @@
 #ifndef GAMEENGINE_PLAYERMOVEMENT_H
 #define GAMEENGINE_PLAYERMOVEMENT_H
 
-#include "physics.h"
+#include "Physics/physics.h"
 
 class Player;
 

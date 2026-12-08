@@ -1,8 +1,8 @@
 #ifndef GAMEENGINE_ENTITY_H
 #define GAMEENGINE_ENTITY_H
 
-#include "vector2.h"
-#include "renderer.h"
+#include "Core/renderer.h"
+#include "Vector/vector2.h"
 
 class Entity {
 public:
@@ -13,10 +13,10 @@ public:
 	float damage;
 
 	Entity(Vector2 position,
-		   Vector2 hitboxSize,
-		   float maxSpeed,
-		   float health,
-		   float damage
+		Vector2 hitboxSize,
+		float maxSpeed,
+		float health,
+		float damage
 	);
 
 	void TakeDamage(float damageTaken);

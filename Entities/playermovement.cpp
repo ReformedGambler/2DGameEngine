@@ -1,5 +1,5 @@
-#include "playermovement.h"
-#include "player.h"
+#include "Entities/playermovement.h"
+#include "Entities/player.h"
 
 void PlayerMovement::KeyboardInput(float deltaTime, Player& player) {
 	/* Instantiate as 0 inside scope so when stop moving,

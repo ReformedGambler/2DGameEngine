@@ -1,8 +1,8 @@
-#include "window.h"
-#include "update.h"
-#include "renderer.h"
-#include "player.h"
-#include "enemy.h"
+#include "Core/window.h"
+#include "Core/update.h"
+#include "Core/renderer.h"
+#include "Entities/player.h"
+#include "Entities/enemy.h"
 
 int WINAPI WinMain(
 	_In_		HINSTANCE hInst,

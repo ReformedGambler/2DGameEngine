@@ -1,4 +1,4 @@
-#include "player.h"
+#include "Entities/player.h"
 
 Player::Player(
 	Vector2 position,
@@ -8,10 +8,10 @@ Player::Player(
 	float damage)
 	:
 	Entity(position,
-		   hitboxSize,
-		   maxSpeed,
-		   health,
-		   damage) {
+		hitboxSize,
+		maxSpeed,
+		health,
+		damage) {
 	// Initialize brush to solid black brush
 	renderTarget->CreateSolidColorBrush(
 		D2D1::ColorF(D2D1::ColorF::Black),

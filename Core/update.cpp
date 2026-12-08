@@ -1,6 +1,6 @@
-#include "update.h"
-#include "player.h"
-#include "enemy.h"
+#include "Core/update.h"
+#include "Entities/player.h"
+#include "Entities/enemy.h"
 
 LARGE_INTEGER counter{};
 LARGE_INTEGER frequency{};
