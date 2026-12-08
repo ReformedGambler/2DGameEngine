@@ -5,14 +5,18 @@
 #include <cmath>
 
 #include "entity.h"
+#include "collision.h"
 
 // BulletPatterns
 #include "straight.h"
 //#include "spiral.h"
 
+class Player;
+
 class Enemy : public Entity {
 private:
 	ID2D1SolidColorBrush* brush{};
+	Player* player;
 
 	// BulletPatterns
 	Straight straightRight;
@@ -20,7 +24,8 @@ private:
 	//Spiral spiral;
 
 public:
-	Enemy(Vector2 position,
+	Enemy(
+		  Vector2 position,
 		  Vector2 hitboxSize,
 		  float maxSpeed,
 		  float health,
@@ -30,10 +35,9 @@ public:
 	// Attack sequences
 	void TestAttack_1(float deltaTime);
 	void TestAttack_2(float deltaTime);
-	void TestAttack_3(float deltaTime);
 
-	void Update(float deltaTime) override;
-	void Render() override;
+	void Update(float deltaTime, Player* player);
+	void Render();
 
 	void DebugRender();
 };

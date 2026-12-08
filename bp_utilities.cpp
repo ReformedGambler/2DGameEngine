@@ -113,7 +113,7 @@ namespace BP_utilities {
 	}
 
 	// ----------------------------- Erase bullets ----------------------------
-	void EB_offscreen(
+	void E_offscreen(
 		std::vector<Bullet>& bullets,
 		float secondsInterval,
 		float deltaTime) {
@@ -127,7 +127,7 @@ namespace BP_utilities {
 		}
 	};
 
-	void EB_lifetime(
+	void E_lifetime(
 		std::vector<Bullet>& bullets,
 		float secondsInterval,
 		float deltaTime) {

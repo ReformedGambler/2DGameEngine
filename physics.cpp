@@ -1,7 +1,7 @@
 #include "physics.h"
 
 namespace Physics {
-	float Physics::ApplyGravity(
+	float ApplyGravity(
 		float velocityY,
 		float gravity,
 		float deltaTime) {

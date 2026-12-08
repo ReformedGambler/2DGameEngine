@@ -23,11 +23,11 @@ public:
 */
 
 namespace BP_utilities {
-	// ---------------------------- Spawn bullets ----------------------------
 	Vector2 SetSpawnOffset(
 		Vector2 spawnOffset
 	);
 
+	// ---------------------------- Spawn bullets ----------------------------
 	void S_once(
 		std::vector<Bullet>& bullets,
 		Vector2 enemyPosition,
@@ -51,6 +51,7 @@ namespace BP_utilities {
 		int bulletAmount
 	);
 
+	// ---------------------------- Spawn bullets continuously ---------------
 	void S_onecontinuously(
 		std::vector<Bullet>& bullets,
 		Vector2 enemyPosition,
@@ -76,14 +77,14 @@ namespace BP_utilities {
 		int bulletAmount
 	);
 
-	// ----------------------------- Erase bullets ----------------------------
-	void EB_offscreen(
+	// ----------------------------- Erase bullets ---------------------------
+	void E_offscreen(
 		std::vector<Bullet>& bullets,
 		float secondsInterval,
 		float deltaTime
 	);
 
-	void EB_lifetime(
+	void E_lifetime(
 		std::vector<Bullet>& bullets,
 		float secondsInterval,
 		float deltaTime

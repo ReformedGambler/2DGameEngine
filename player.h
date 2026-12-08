@@ -35,8 +35,8 @@ public:
 
 	void MouseInput();
 
-	void Update(float deltaTime) override;
-	void Render() override;
+	void Update(float deltaTime);
+	void Render();
 
 	void DebugRender();
 };

@@ -58,7 +58,7 @@ void Straight::Update_offscreen(
 		bullet.position.y += direction.y * bullet.maxSpeed * deltaTime;
 		bullet.lifetime += deltaTime;
 	}
-	BP_utilities::EB_offscreen(
+	BP_utilities::E_offscreen(
 		bullets,
 		secondsInterval,
 		deltaTime
@@ -75,7 +75,7 @@ void Straight::Update_lifetime(
 		bullet.position.y += direction.y * bullet.maxSpeed * deltaTime;
 		bullet.lifetime += deltaTime;
 	}
-	BP_utilities::EB_lifetime(
+	BP_utilities::E_lifetime(
 		bullets,
 		secondsInterval,
 		deltaTime

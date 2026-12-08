@@ -20,7 +20,7 @@ Enemy::Enemy(
 }
 
 /*
-void Enemy::TestAttack_1(float deltaTime) {
+void Enemy::TestAttackSpiral(float deltaTime) {
 	spiral.Continuous(
 		deltaTime,
 		0.001f,
@@ -37,7 +37,7 @@ void Enemy::TestAttack_1(float deltaTime) {
 }
 */
 
-void Enemy::TestAttack_2(float deltaTime) {
+void Enemy::TestAttack_1(float deltaTime) {
 	straightRight.SpawnOneContinuously(
 		straightRight.bullets,
 		position,
@@ -57,7 +57,7 @@ void Enemy::TestAttack_2(float deltaTime) {
 	);
 }
 
-void Enemy::TestAttack_3(float deltaTime) {
+void Enemy::TestAttack_2(float deltaTime) {
 	straightLeft.SpawnMultipleContinuously(
 		straightLeft.bullets,
 		position,
@@ -77,10 +77,19 @@ void Enemy::TestAttack_3(float deltaTime) {
 		Vector2(-1.0f, 0.0f));
 }
 
-void Enemy::Update(float deltaTime) {
-	//TestAttack_1(deltaTime);
+void Enemy::Update(float deltaTime, Player* player) {
+	TestAttack_1(deltaTime);
 	TestAttack_2(deltaTime);
-	TestAttack_3(deltaTime);
+	for (auto& bullet : straightRight.bullets) {
+		if (Collision::AABBCheck(player, bullet)) {
+			OutputDebugStringW(L"Dead\n");
+		}
+	}
+	for (auto& bullet : straightLeft.bullets) {
+		if (Collision::AABBCheck(player, bullet)) {
+			OutputDebugStringW(L"Dead\n");
+		}
+	}
 }
 
 void Enemy::Render() {
@@ -88,6 +97,7 @@ void Enemy::Render() {
 }
 
 void Enemy::DebugRender() {
+	// Next time render all bullets in collections of them
 	// Render each bullet of spiral's hitbox
 	/*for (auto& bullet : spiral.bullets) {
 		bullet.DebugRender();

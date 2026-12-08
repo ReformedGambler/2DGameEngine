@@ -22,8 +22,8 @@ public:
 	void TakeDamage(float damageTaken);
 	void Heal(float healAmount);
 
-	virtual void Update(float deltaTime);
-	virtual void Render();
+	void Update(float deltaTime);
+	void Render();
 };
 
 #endif
