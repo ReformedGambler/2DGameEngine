@@ -5,23 +5,10 @@
 #include <cmath>
 
 #include "Entities/entity.h"
-#include "Collision/collision.h"
-
-// BulletPatterns
-#include "Bullets/straight.h"
-//#include "Bullets/spiral.h"
-
-class Player;
 
 class Enemy : public Entity {
 private:
 	ID2D1SolidColorBrush* brush{};
-	Player* player;
-
-	// BulletPatterns
-	Straight straightRight;
-	Straight straightLeft;
-	//Spiral spiral;
 
 public:
 	Enemy(
@@ -32,11 +19,7 @@ public:
 		float damage
 	);
 
-	// Attack sequences
-	void TestAttack_1(float deltaTime);
-	void TestAttack_2(float deltaTime);
-
-	void Update(float deltaTime, Player* player);
+	void Update(float deltaTime);
 	void Render();
 
 	void DebugRender();

@@ -7,6 +7,9 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_executable(GameEngine2D WIN32
   main.cpp
 
+  Systems/bulletmanagementsystem.cpp
+  Systems/bulletmanagementsystem.h
+
   Core/window.cpp
   Core/window.h
   Core/renderer.cpp
@@ -40,7 +43,7 @@ add_executable(GameEngine2D WIN32
   Physics/physics.h
 
   Collision/collision.cpp
-  Collision/collision.h)
+  Collision/collision.h "Bullets/attacksequence.cpp" "Bullets/attacksequence.h" "Bullets/rightbarrage_attack.cpp" "Bullets/rightbarrage_attack.h")
 
 target_include_directories(GameEngine2D PRIVATE .)
 target_link_libraries(GameEngine2D PRIVATE d2d1)

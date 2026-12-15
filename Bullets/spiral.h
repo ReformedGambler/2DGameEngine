@@ -4,7 +4,7 @@
 #include "bp_utilities.h"
 
 /*
-class Spiral {
+class Spiral : public BulletPattern {
 public:
 	// Overloading
 	void Once(

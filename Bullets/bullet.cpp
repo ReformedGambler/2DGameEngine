@@ -22,6 +22,10 @@ bool Bullet::IsOffScreen() const {
            position.y < 0 || position.y > systemHeight;
 }
 
+bool Bullet::IsHitPlayer(Player* player) {
+    return Collision::AABBCheck(player, *this);
+}
+
 void Bullet::DebugRender() {
     // Fill rectangle configurations
     D2D1_RECT_F rect = D2D1::RectF(

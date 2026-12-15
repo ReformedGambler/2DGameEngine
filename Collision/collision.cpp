@@ -1,5 +1,8 @@
 #include "Collision/collision.h"
 
+#include "Entities/player.h"
+#include "Bullets/bullet.h"
+
 namespace Collision {
 	bool AABBCheck(
 		Player* player,

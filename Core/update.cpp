@@ -32,5 +32,5 @@ void Update(
 	Enemy& enemy) {
 	UpdateTimer();
 	player.Update(deltaTime);
-	enemy.Update(deltaTime, &player);
+	enemy.Update(deltaTime);
 }

@@ -1,17 +1,12 @@
-#ifndef GAMEENGINE_STRAIGHTDOWN_H
-#define GAMEENGINE_STRAIGHTDOWN_H
+#ifndef GAMEENGINE_STRAIGHT_H
+#define GAMEENGINE_STRAIGHT_H
 
 #include <vector>
 
 #include "Utilities/bp_utilities.h"
+#include "Bullets/attacksequence.h"
 
-class Straight {
-public:
-	std::vector<Bullet> bullets;		// Bullet-pattern stores its own bullet collection
-	Vector2 spawnOffset{ 0.0f, 0.0f };	// Spawnpoint of each bullet (default is centred)
-	float eraseTimer{};					// Controls erasing bullets intervals
-	float shootTimer{};					// Controls firing intervals
-
+namespace Straight {
 	void SpawnOneContinuously(
 		std::vector<Bullet>& bullets,
 		Vector2 enemyPosition,
