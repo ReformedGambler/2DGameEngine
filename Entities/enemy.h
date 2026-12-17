@@ -6,11 +6,17 @@
 
 #include "Entities/entity.h"
 
+#include "Systems/bulletmanagementsystem.h"
+
 class Enemy : public Entity {
 private:
 	ID2D1SolidColorBrush* brush{};
+	BulletManagementSystem* bulletSystem{ nullptr };
+	Player* player{ nullptr };
 
 public:
+	float attackDelay{};
+
 	Enemy(
 		Vector2 position,
 		Vector2 hitboxSize,
@@ -19,9 +25,19 @@ public:
 		float damage
 	);
 
+	void SetBulletSystem(BulletManagementSystem* system) {
+		bulletSystem = system;
+	}
+
+	void SetPlayer(Player* p) {
+		player = p;
+	}
+
+	Vector2 GetPosition();
+	Vector2 GetHitboxSize();
+
 	void Update(float deltaTime);
 	void Render();
-
 	void DebugRender();
 };
 

@@ -35,6 +35,10 @@ add_executable(GameEngine2D WIN32
   Bullets/straight.h
   #spiral.cpp
   #spiral.h
+  Bullets/attacksequence.cpp
+  Bullets/attacksequence.h
+  Bullets/rightbarrage_attack.cpp
+  Bullets/rightbarrage_attack.h
 
   Utilities/bp_utilities.cpp
   Utilities/bp_utilities.h
@@ -43,7 +47,7 @@ add_executable(GameEngine2D WIN32
   Physics/physics.h
 
   Collision/collision.cpp
-  Collision/collision.h "Bullets/attacksequence.cpp" "Bullets/attacksequence.h" "Bullets/rightbarrage_attack.cpp" "Bullets/rightbarrage_attack.h")
+  Collision/collision.h)
 
 target_include_directories(GameEngine2D PRIVATE .)
 target_link_libraries(GameEngine2D PRIVATE d2d1)

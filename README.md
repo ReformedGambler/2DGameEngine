@@ -28,6 +28,8 @@ enemy					    ->	Enemy-specific functionality
 bullet						->	Bullet-specific properties
 straight					->	Straight bullet-pattern-specific reusable functions
 spiral						->	Spiral bullet-pattern-specific functionality
+attacksequence				->	Base class for attack-sequence specific functionality (control bullets)
+rightbarrage_attack			->	Inherited from attacksequence class and is a unique attack
 |
 (Physics)
 physics						->	Container of reusable physics functions
@@ -36,7 +38,7 @@ physics						->	Container of reusable physics functions
 collision				    ->	Container of reusable collision functions
 |
 (Systems)
-BulletManagementSystem	    ->	Object that manages updating and rendering each bullet (WIP)
+BulletManagementSystem	    ->	Object that manages updating and rendering each attack-sequence
 |
 (Core)
 renderer				    ->	Main Rendering functions (renders sprites in the future)
@@ -44,14 +46,14 @@ update						->	Main Update functions (updates deltaTime and entities)
 window						->	Boilerplate for window application
 |
 (Utilities)
-bp_utilities			    ->	Container of reusable bullet-spawning and memory-handling functions
+bp_utilities			    ->	Container of reusable bullet-spawning, memory-handling, and player collision functions
 
 To-do:
 (high-priority)
-* Add central bullet management system (WIP)
+* Add another abstraction layer so that enemy does not have to call push_back
+* Cleanup code to keep it consistent (for example: setting pointers for each class object)
 
 (medium-priority)
-* Separate bullet spawning and updating
 * Create a game object that automatically instantiates entities
 
 (low-priority)
@@ -59,30 +61,28 @@ To-do:
 * Create a config struct for bullet-patterns
 
 Normal updates:
-1)	Cleaned up the README.md file.
-2)	Changed Straight class object to namespace to contain reusable functions to make unique attacks.
-3)	Removed spawning, updating, and rendering bullets in enemy
-4)	...
+1)	Completed the bullet management system
+2)	Bullet spawning and updating was already separated in the lower abstractions
+3)	Modified BP_utilities and renamed it to BP
+4)	Modified BP to be able to detect collisions with the player
 
 Problem updates:
-1) // Separation
-Problem: Currently, my enemy object is doing too much. It is spawning, updating, and rendering
-attack sequences and collision between the player and its bullets. This tightly coupled the
-bullet system to the enemy object and made future changes more difficult.
+1) // Accessing variables (gonna redo soon to keep code consistent)
+Problem: The AttackSequence object needs access to the enemy and player objects.
 
-Solution: Removed bullet spawning, updating, and rendering logic from Enemy and began moving
-bullet-related responsibilities into a dedicated BulletManagementSystem. Prepared for future
-player collision handling by moving collision-related work closer to the bullet system
-architecture.
+Solution: Temporarily use a constructor to keep a pointer of enemy and player objects.
 
-Outcome: The bullet system is not currently functional because spawning, updating, and
-rendering have not yet been reconnected through the new management system. However,
-responsibilities are now clearly separated and the project architecture is cleaner.
-Player and Enemy objects can operate independently of the bullet system, making future
-development easier.
+Outcome: No more invalid pointers.
 
-2) // Accessing variables
-Problem: Each namespace attack pattern currently needs to access...
+2) // Bullets spawn in each AttackSequence
+Problem: The bullets once for every 60 frames per second.
+
+Solution: Use a bool too deactivate the spawning of bullets.
+
+Outcome: It now spawns inbetween intervals of attackDelay.
+
+3) //
+Problem: The enemy object still has to call the push_back in update.
 
 Solution: ...
 

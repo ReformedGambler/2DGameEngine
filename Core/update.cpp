@@ -29,8 +29,10 @@ void UpdateTimer() {
 
 void Update(
 	Player& player,
-	Enemy& enemy) {
+	Enemy& enemy,
+	BulletManagementSystem& bulletSystem) {
 	UpdateTimer();
 	player.Update(deltaTime);
 	enemy.Update(deltaTime);
+	bulletSystem.Update(deltaTime);
 }

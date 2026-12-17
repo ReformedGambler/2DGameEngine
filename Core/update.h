@@ -6,6 +6,7 @@
 
 class Player;
 class Enemy;
+class BulletManagementSystem;
 
 inline float deltaTime{};
 
@@ -18,7 +19,8 @@ void UpdateTimer();
 //bool AABBCheck();
 void Update(
 	Player& player,
-	Enemy& enemy
+	Enemy& enemy,
+	BulletManagementSystem& bulletSystem
 );
 
 #endif

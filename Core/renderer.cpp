@@ -59,8 +59,10 @@ void WhiteBackground() {
         D2D1::ColorF(D2D1::ColorF::White));
 }
 
-void Render(Player& player, Enemy& enemy)
-{
+void Render(
+    Player& player,
+    Enemy& enemy,
+    BulletManagementSystem& bulletSystem) {
     renderTarget->BeginDraw();
     ScalingFactor();
     WhiteBackground();
@@ -69,6 +71,7 @@ void Render(Player& player, Enemy& enemy)
     if (debugRender) {
         player.DebugRender();
         enemy.DebugRender();
+        bulletSystem.DebugRender();
     }
 
     renderTarget->EndDraw();

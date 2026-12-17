@@ -19,7 +19,7 @@ Bullet::Bullet(
 
 bool Bullet::IsOffScreen() const {
     return position.x < 0 || position.x > systemWidth ||
-           position.y < 0 || position.y > systemHeight;
+        position.y < 0 || position.y > systemHeight;
 }
 
 bool Bullet::IsHitPlayer(Player* player) {

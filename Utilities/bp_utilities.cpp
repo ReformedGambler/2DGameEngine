@@ -1,13 +1,13 @@
 #include "bp_utilities.h"
 
-namespace BP_utilities {
+namespace BP {
 	// ---------------------------- Spawn bullets ----------------------------
 	Vector2 SetSpawnOffset(
 		Vector2 offset) {
 		return offset;
 	}
 
-	void S_once(
+	void SpawnOne(
 		std::vector<Bullet>& bullets,
 		Vector2 enemyPosition,
 		Vector2 enemyHitboxSize,
@@ -31,7 +31,7 @@ namespace BP_utilities {
 		);
 	}
 
-	void S_multiple(
+	void SpawnMultiple(
 		std::vector<Bullet>& bullets,
 		Vector2 enemyPosition,
 		Vector2 enemyHitboxSize,
@@ -60,7 +60,7 @@ namespace BP_utilities {
 		}
 	}
 
-	void S_onecontinuously(
+	void SpawnOneContinuously(
 		std::vector<Bullet>& bullets,
 		Vector2 enemyPosition,
 		Vector2 enemyHitboxSize,
@@ -72,7 +72,7 @@ namespace BP_utilities {
 		float maxSpeed) {
 		shootTimer += deltaTime;
 		if (shootTimer >= secondsInterval) {
-			S_once(
+			SpawnOne(
 				bullets,
 				enemyPosition,
 				enemyHitboxSize,
@@ -84,7 +84,7 @@ namespace BP_utilities {
 		}
 	}
 
-	void S_multiplecontinuously(
+	void SpawnMultipleContinuously(
 		std::vector<Bullet>& bullets,
 		Vector2 enemyPosition,
 		Vector2 enemyHitboxSize,
@@ -97,7 +97,7 @@ namespace BP_utilities {
 		int bulletAmount) {
 		shootTimer += deltaTime;
 		if (shootTimer >= secondsInterval) {
-			S_multiple(
+			SpawnMultiple(
 				bullets,
 				enemyPosition,
 				enemyHitboxSize,
@@ -113,7 +113,7 @@ namespace BP_utilities {
 	}
 
 	// ----------------------------- Erase bullets ----------------------------
-	void E_offscreen(
+	void EraseOffscreen(
 		std::vector<Bullet>& bullets,
 		float secondsInterval,
 		float deltaTime) {
@@ -127,12 +127,44 @@ namespace BP_utilities {
 		}
 	};
 
-	void E_lifetime(
+	void EraseLifetime(
 		std::vector<Bullet>& bullets,
 		float secondsInterval,
 		float deltaTime) {
 		for (auto it = bullets.begin(); it != bullets.end();) {
 			if (it->lifetime >= secondsInterval) {
+				it = bullets.erase(it);
+			}
+			else {
+				++it;
+			}
+		}
+	}
+
+	// ----------------------------- Erase bullets (PlayerHit) -----------------
+
+	void EraseOffscreen_PlayerHit(
+		std::vector<Bullet>& bullets,
+		float secondsInterval,
+		float deltaTime,
+		Player* player) {
+		for (auto it = bullets.begin(); it != bullets.end();) {
+			if (it->IsOffScreen() || it->IsHitPlayer(player)) {
+				it = bullets.erase(it);
+			}
+			else {
+				++it;
+			}
+		}
+	};
+
+	void EraseLifetime_PlayerHit(
+		std::vector<Bullet>& bullets,
+		float secondsInterval,
+		float deltaTime,
+		Player* player) {
+		for (auto it = bullets.begin(); it != bullets.end();) {
+			if (it->lifetime >= secondsInterval || it->IsHitPlayer(player)) {
 				it = bullets.erase(it);
 			}
 			else {

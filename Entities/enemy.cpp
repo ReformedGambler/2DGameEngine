@@ -37,13 +37,23 @@ void Enemy::TestAttackSpiral(float deltaTime) {
 }
 */
 
+Vector2 Enemy::GetPosition() {
+	return Vector2(position.x, position.y);
+}
+
+Vector2 Enemy::GetHitboxSize() {
+	return Vector2(hitboxSize.x, hitboxSize.y);
+}
+
 void Enemy::Update(float deltaTime) {
-	
+	attackDelay += deltaTime;
+	if (attackDelay >= 0.5f) {
+		bulletSystem->AddAttack(std::make_unique<RightBarrage>(this, player));
+		attackDelay = 0.0f;
+	}
 }
 
-void Enemy::Render() {
-
-}
+void Enemy::Render() {}
 
 void Enemy::DebugRender() {
 	// Fill rectangle configurations

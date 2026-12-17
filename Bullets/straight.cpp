@@ -1,55 +1,23 @@
 #include "Bullets/straight.h"
 
 namespace Straight {
-	void SpawnOneContinuously(
+	void UpdateOffscreen(
 		std::vector<Bullet>& bullets,
-		Vector2 enemyPosition,
-		Vector2 enemyHitboxSize,
-		Vector2 bulletHitboxSize,
-		Vector2 spawnOffset,
 		float secondsInterval,
 		float deltaTime,
-		float& shootTimer,
-		float maxSpeed) {
-		BP_utilities::S_onecontinuously(
+		Vector2 direction) {
+		for (auto& bullet : bullets) {
+			bullet.position.x += direction.x * bullet.maxSpeed * deltaTime;
+			bullet.position.y += direction.y * bullet.maxSpeed * deltaTime;
+		}
+		BP::EraseOffscreen(
 			bullets,
-			enemyPosition,
-			enemyHitboxSize,
-			bulletHitboxSize,
-			spawnOffset,
 			secondsInterval,
-			deltaTime,
-			shootTimer,
-			maxSpeed
+			deltaTime
 		);
 	}
 
-	void SpawnMultipleContinuously(
-		std::vector<Bullet>& bullets,
-		Vector2 enemyPosition,
-		Vector2 enemyHitboxSize,
-		Vector2 bulletHitboxSize,
-		Vector2 spawnOffset,
-		float secondsInterval,
-		float deltaTime,
-		float& shootTimer,
-		float maxSpeed,
-		int bulletAmount) {
-		BP_utilities::S_multiplecontinuously(
-			bullets,
-			enemyPosition,
-			enemyHitboxSize,
-			bulletHitboxSize,
-			spawnOffset,
-			secondsInterval,
-			deltaTime,
-			shootTimer,
-			maxSpeed,
-			bulletAmount
-		);
-	}
-
-	void Update_offscreen(
+	void UpdateLifetime(
 		std::vector<Bullet>& bullets,
 		float secondsInterval,
 		float deltaTime,
@@ -59,27 +27,49 @@ namespace Straight {
 			bullet.position.y += direction.y * bullet.maxSpeed * deltaTime;
 			bullet.lifetime += deltaTime;
 		}
-		BP_utilities::E_offscreen(
+		BP::EraseLifetime(
 			bullets,
 			secondsInterval,
 			deltaTime
 		);
 	}
 
-	void Update_lifetime(
+	// ----------------------------- Erase bullets (PlayerHit) -----------------
+
+	void UpdateOffscreen_PlayerHit(
 		std::vector<Bullet>& bullets,
 		float secondsInterval,
 		float deltaTime,
-		Vector2 direction) {
+		Vector2 direction,
+		Player* player) {
+		for (auto& bullet : bullets) {
+			bullet.position.x += direction.x * bullet.maxSpeed * deltaTime;
+			bullet.position.y += direction.y * bullet.maxSpeed * deltaTime;
+		}
+		BP::EraseOffscreen_PlayerHit(
+			bullets,
+			secondsInterval,
+			deltaTime,
+			player
+		);
+	}
+
+	void UpdateLifetime_PlayerHit(
+		std::vector<Bullet>& bullets,
+		float secondsInterval,
+		float deltaTime,
+		Vector2 direction,
+		Player* player) {
 		for (auto& bullet : bullets) {
 			bullet.position.x += direction.x * bullet.maxSpeed * deltaTime;
 			bullet.position.y += direction.y * bullet.maxSpeed * deltaTime;
 			bullet.lifetime += deltaTime;
 		}
-		BP_utilities::E_lifetime(
+		BP::EraseLifetime_PlayerHit(
 			bullets,
 			secondsInterval,
-			deltaTime
+			deltaTime,
+			player
 		);
 	}
 }

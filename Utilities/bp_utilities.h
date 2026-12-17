@@ -22,24 +22,22 @@ public:
 };
 */
 
-namespace BP_utilities {
+namespace BP {
 	Vector2 SetSpawnOffset(
 		Vector2 spawnOffset
 	);
 
 	// ---------------------------- Spawn bullets ----------------------------
-	void S_once(
+	void SpawnOne(
 		std::vector<Bullet>& bullets,
 		Vector2 enemyPosition,
 		Vector2 enemyHitboxSize,
 		Vector2 bulletHitboxSize,
 		Vector2 spawnOffset,
-		float secondsInterval,
-		float deltaTime,
 		float maxSpeed
 	);
 
-	void S_multiple(
+	void SpawnMultiple(
 		std::vector<Bullet>& bullets,
 		Vector2 enemyPosition,
 		Vector2 enemyHitboxSize,
@@ -52,7 +50,7 @@ namespace BP_utilities {
 	);
 
 	// ---------------------------- Spawn bullets continuously ---------------
-	void S_onecontinuously(
+	void SpawnOneContinuously(
 		std::vector<Bullet>& bullets,
 		Vector2 enemyPosition,
 		Vector2 enemyHitboxSize,
@@ -64,7 +62,7 @@ namespace BP_utilities {
 		float maxSpeed
 	);
 
-	void S_multiplecontinuously(
+	void SpawnMultipleContinuously(
 		std::vector<Bullet>& bullets,
 		Vector2 enemyPosition,
 		Vector2 enemyHitboxSize,
@@ -78,16 +76,30 @@ namespace BP_utilities {
 	);
 
 	// ----------------------------- Erase bullets ---------------------------
-	void E_offscreen(
+	void EraseOffscreen(
 		std::vector<Bullet>& bullets,
 		float secondsInterval,
 		float deltaTime
 	);
 
-	void E_lifetime(
+	void EraseLifetime(
 		std::vector<Bullet>& bullets,
 		float secondsInterval,
 		float deltaTime
+	);
+
+	void EraseOffscreen_PlayerHit(
+		std::vector<Bullet>& bullets,
+		float secondsInterval,
+		float deltaTime,
+		Player* player
+	);
+
+	void EraseLifetime_PlayerHit(
+		std::vector<Bullet>& bullets,
+		float secondsInterval,
+		float deltaTime,
+		Player* player
 	);
 }
 

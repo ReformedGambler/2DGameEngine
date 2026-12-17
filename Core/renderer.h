@@ -6,6 +6,7 @@
 
 class Player;
 class Enemy;
+class BulletManagementSystem;
 
 extern ID2D1Factory* factory;
 extern ID2D1HwndRenderTarget* renderTarget;
@@ -17,6 +18,10 @@ float CalculateScalingFactor();
 HRESULT D2D1CreateFactory();
 bool InitDirect2D(HWND hwnd);
 void ScalingFactor();
-void Render(Player& player, Enemy& enemy);
+void Render(
+	Player& player,
+	Enemy& enemy,
+	BulletManagementSystem& bulletSystem
+);
 
 #endif
