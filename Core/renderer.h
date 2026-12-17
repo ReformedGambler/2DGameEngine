@@ -6,7 +6,7 @@
 
 class Player;
 class Enemy;
-class BulletManagementSystem;
+class AttackManagementSystem;
 
 extern ID2D1Factory* factory;
 extern ID2D1HwndRenderTarget* renderTarget;
@@ -21,7 +21,7 @@ void ScalingFactor();
 void Render(
 	Player& player,
 	Enemy& enemy,
-	BulletManagementSystem& bulletSystem
+	AttackManagementSystem& attackSystem
 );
 
 #endif

@@ -5,13 +5,12 @@
 #include <cmath>
 
 #include "Entities/entity.h"
-
-#include "Systems/bulletmanagementsystem.h"
+#include "Systems/attackmanagementsystem.h"
 
 class Enemy : public Entity {
 private:
 	ID2D1SolidColorBrush* brush{};
-	BulletManagementSystem* bulletSystem{ nullptr };
+	AttackManagementSystem* attackSystem{ nullptr };
 	Player* player{ nullptr };
 
 public:
@@ -25,8 +24,8 @@ public:
 		float damage
 	);
 
-	void SetBulletSystem(BulletManagementSystem* system) {
-		bulletSystem = system;
+	void SetAttackSystem(AttackManagementSystem* system) {
+		attackSystem = system;
 	}
 
 	void SetPlayer(Player* p) {

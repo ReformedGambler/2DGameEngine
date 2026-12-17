@@ -62,7 +62,7 @@ void WhiteBackground() {
 void Render(
     Player& player,
     Enemy& enemy,
-    BulletManagementSystem& bulletSystem) {
+    AttackManagementSystem& attackSystem) {
     renderTarget->BeginDraw();
     ScalingFactor();
     WhiteBackground();
@@ -71,7 +71,7 @@ void Render(
     if (debugRender) {
         player.DebugRender();
         enemy.DebugRender();
-        bulletSystem.DebugRender();
+        attackSystem.DebugRender();
     }
 
     renderTarget->EndDraw();

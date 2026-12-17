@@ -1,4 +1,4 @@
-#include "Bullets/rightbarrage_attack.h"
+#include "Bullets/rightbarrage.h"
 #include "Entities/enemy.h"
 #include "Entities/player.h"
 

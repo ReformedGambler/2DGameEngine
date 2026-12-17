@@ -5,49 +5,49 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(GameEngine2D WIN32
-  main.cpp
+	main.cpp
 
-  Systems/bulletmanagementsystem.cpp
-  Systems/bulletmanagementsystem.h
+	Systems/attackmanagementsystem.cpp
+	Systems/attackmanagementsystem.h
 
-  Core/window.cpp
-  Core/window.h
-  Core/renderer.cpp
-  Core/renderer.h
-  Core/update.cpp
-  Core/update.h
+	Core/window.cpp
+	Core/window.h
+	Core/renderer.cpp
+	Core/renderer.h
+	Core/update.cpp
+	Core/update.h
 
-  Vector/vector2.cpp
-  Vector/vector2.h
+	Vector/vector2.cpp
+	Vector/vector2.h
 
-  Entities/entity.cpp
-  Entities/entity.h
-  Entities/player.cpp
-  Entities/player.h
-  Entities/playermovement.cpp
-  Entities/playermovement.h
-  Entities/enemy.cpp
-  Entities/enemy.h
+	Entities/entity.cpp
+	Entities/entity.h
+	Entities/player.cpp
+	Entities/player.h
+	Entities/playermovement.cpp
+	Entities/playermovement.h
+	Entities/enemy.cpp
+	Entities/enemy.h
 
-  Bullets/bullet.cpp
-  Bullets/bullet.h
-  Bullets/straight.cpp
-  Bullets/straight.h
-  #spiral.cpp
-  #spiral.h
-  Bullets/attacksequence.cpp
-  Bullets/attacksequence.h
-  Bullets/rightbarrage_attack.cpp
-  Bullets/rightbarrage_attack.h
+	Bullets/bullet.cpp
+	Bullets/bullet.h
+	Bullets/straight.cpp
+	Bullets/straight.h
+	#spiral.cpp
+	#spiral.h
+	Bullets/uniqueattack.cpp
+	Bullets/uniqueattack.h
+	Bullets/rightbarrage.cpp
+	Bullets/rightbarrage.h
 
-  Utilities/bp_utilities.cpp
-  Utilities/bp_utilities.h
+	Utilities/bp_utilities.cpp
+	Utilities/bp_utilities.h
   
-  Physics/physics.cpp
-  Physics/physics.h
+	Physics/physics.cpp
+	Physics/physics.h
 
-  Collision/collision.cpp
-  Collision/collision.h)
+	Collision/collision.cpp
+	Collision/collision.h)
 
 target_include_directories(GameEngine2D PRIVATE .)
 target_link_libraries(GameEngine2D PRIVATE d2d1)

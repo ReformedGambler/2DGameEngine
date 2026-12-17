@@ -9,7 +9,7 @@
 class Enemy;
 class Player;
 
-class AttackSequence {
+class UniqueAttack {
 protected:
 	std::vector<Bullet> bullets;
 	Enemy* owner{ nullptr };
@@ -17,7 +17,7 @@ protected:
 	bool isFinished{ false };
 
 public:
-	AttackSequence(Enemy* owner, Player* player) : owner(owner), player(player) {};
+	UniqueAttack(Enemy* owner, Player* player) : owner(owner), player(player) {};
 
 	Vector2 spawnPosition{ 0.0f, 0.0f };	// Spawnpoint of each bullet (default is centred)
 	float eraseTimer{};						// Controls erasing bullets intervals

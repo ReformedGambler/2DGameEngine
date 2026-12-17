@@ -26,13 +26,13 @@ int WINAPI WinMain(
 			100.0f,
 			1.0f
 		);
-		BulletManagementSystem bulletSystem;
-		enemy.SetBulletSystem(&bulletSystem);
+		AttackManagementSystem attackSystem;
+		enemy.SetAttackSystem(&attackSystem);
 		enemy.SetPlayer(&player);
 
 		while (ProcessMessages()) {
-			Update(player, enemy, bulletSystem);
-			Render(player, enemy, bulletSystem);
+			Update(player, enemy, attackSystem);
+			Render(player, enemy, attackSystem);
 		}
 
 		//Shutdown();
