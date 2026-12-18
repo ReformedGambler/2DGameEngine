@@ -9,7 +9,7 @@ and low-level game development.
 # Non-core
 1) Bullet is a reusable structure of code that I will use in future projects for projectiles.
 2) Each UniqueAttack object manages its own bullets.
-3) AttackManagementSystem object updates and renders all unique-attacks.
+3) AttackManagementSystem object manages memory-handling, updating and rendering of all unique-attacks.
 
 Status: Under active development
 
@@ -24,6 +24,7 @@ main							# Main entry point into the game loop
 |	└── player					# Player class object
 |	└── playermovement			# Player movement input and physics
 |	└── enemy					# Enemy class object
+|	└── enemyattackcontroller	# (WIP)
 |
 ├──	Bullets/
 |	├── bullet					# Bullet properties
@@ -39,7 +40,7 @@ main							# Main entry point into the game loop
 |	├── collision				# Container of reusable collision functions
 |
 ├── Systems/
-|	├── attackmanagementsystem	# Object that manages updating and rendering each unique-attack
+|	├── attackmanagementsystem	# Object that manages memory-handling, updating, and rendering each unique-attack
 |
 ├── Core/
 |	├── renderer				# Main Rendering functions (currently renders hitboxes only)
@@ -52,7 +53,6 @@ main							# Main entry point into the game loop
 
 To-do:
 (high-priority)
-* Cleanup code to keep it consistent (for example: setting pointers for each class object)
 * Add another abstraction layer so that enemy does not have to call push_back
 * Create EnemyAttackController and use case and push_back
 
@@ -66,14 +66,24 @@ To-do:
 * Add functionality of rendering animations
 
 Normal updates:
-1) Renamed rightbarrage_attack files to rightbarrage
-2) Renamed attacksequence files to uniqueattack
-3) Renamed bulletmanagementsystem files to attackmanagementsystem
-4) Renamed BulletManagementSystem objects to AttackManagementSystem
-5) Made architecture presentation in README.md look clean
+1) Cleaned up code to keep it consistent, now sets owner and player pointers through functions.
+2) Added enemyattackcontroller files
+3) Fixed the memory leak where unique attacks are always getting added to the AttackManagementSystem
+in definitely.
 
 Problem updates:
-1) // Enemy's Responsibilities
+1) // Memory Leak
+Problem: Adding UniqueAttack to AttackManagementSystem indefinitely. The bullets get erased but
+each UniqueAttack object still exists in the AttackManagementSystem vector.
+
+Solution: Create a function that returned a bool when the attack is finished spawning all bullets,
+then when all bullets are erased, IsDone() returns true. Then in AttackManagementSystem, loop through
+the attacks vector to remove finished and empty attacks.
+
+Outcome: In this version of the game engine, it attacks.size() stabilizes at 13 unique attacks in the
+attacks vector.
+
+2) // Enemy's Responsibilities
 Problem: The enemy object still has to call the push_back in update.
 
 Solution: ...

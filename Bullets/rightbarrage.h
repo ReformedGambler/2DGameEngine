@@ -4,12 +4,8 @@
 #include "Bullets/straight.h"
 #include "Bullets/uniqueattack.h"
 
-
-
 class RightBarrage : public UniqueAttack {
 public:
-	RightBarrage(Enemy* owner, Player* player) : UniqueAttack(owner, player) {};
-
 	void Update(float deltaTime) override;
 };
 

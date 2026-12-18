@@ -47,7 +47,7 @@ add_executable(GameEngine2D WIN32
 	Physics/physics.h
 
 	Collision/collision.cpp
-	Collision/collision.h)
+	Collision/collision.h "Entities/enemyattackcontroller.cpp" "Entities/enemyattackcontroller.h")
 
 target_include_directories(GameEngine2D PRIVATE .)
 target_link_libraries(GameEngine2D PRIVATE d2d1)

@@ -3,7 +3,8 @@
 #include "Entities/player.h"
 
 void RightBarrage::Update(float deltaTime) {
-	if (!isFinished) {
+	switch (attackProgress) {
+	case 0:
 		BP::SpawnOne(
 			bullets,
 			owner->GetPosition(),
@@ -12,7 +13,10 @@ void RightBarrage::Update(float deltaTime) {
 			spawnPosition,
 			100.0f
 		);
+		attackProgress = 1;	// Use assignment for easier reading
+	case 1:
 		isFinished = true;
+		break;
 	}
 	Straight::UpdateOffscreen_PlayerHit(
 		bullets,
