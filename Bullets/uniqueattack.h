@@ -2,6 +2,7 @@
 #define GAMEENGINE_ATTACKSEQUENCE_H
 
 #include <vector>
+#include <functional>
 
 #include "Vector/vector2.h"
 #include "Bullets/bullet.h"
@@ -14,14 +15,13 @@ protected:
 	std::vector<Bullet> bullets;
 	Enemy* owner{ nullptr };
 	Player* player{ nullptr };
-	float delay{};
+	float currentDelay{};
 	bool isFinished{ false };
 
 public:
 	void SetOwner(Enemy* o) {
 		owner = o;
 	}
-
 	void SetPlayer(Player* p) {
 		player = p;
 	}
@@ -31,6 +31,11 @@ public:
 	float shootTimer{};						// Controls firing intervals
 	int attackProgress{};					// Controls the case progress in each unique attack
 
+	void DelayedExecute(
+		float requiredDelay,
+		std::function<void()> function,
+		int nextPhase
+	);
 	virtual bool IsDone() const {
 		return isFinished && bullets.empty();
 	};

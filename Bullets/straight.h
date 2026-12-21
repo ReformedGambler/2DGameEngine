@@ -6,7 +6,9 @@
 #include "Utilities/bp_utilities.h"
 
 namespace Straight {
+
 	// ----------------------------- Erase bullets normally -------------------
+
 	void UpdateOffscreen(
 		std::vector<Bullet>& bullets,
 		float deltaTime,
@@ -19,6 +21,8 @@ namespace Straight {
 		float deltaTime,
 		Vector2 direction
 	);
+
+	// ----------------------------- Erase bullets normally (PlayerHit) -------
 
 	void UpdateOffscreen_PlayerHit(
 		std::vector<Bullet>& bullets,
@@ -34,6 +38,6 @@ namespace Straight {
 		Vector2 direction,
 		Player* player
 	);
-};
+}
 
 #endif

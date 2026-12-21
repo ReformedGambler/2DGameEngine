@@ -28,6 +28,7 @@ namespace BP {
 	);
 
 	// ---------------------------- Spawn bullets ----------------------------
+
 	void SpawnOne(
 		std::vector<Bullet>& bullets,
 		Vector2 enemyPosition,
@@ -37,19 +38,8 @@ namespace BP {
 		float maxSpeed
 	);
 
-	void SpawnMultiple(
-		std::vector<Bullet>& bullets,
-		Vector2 enemyPosition,
-		Vector2 enemyHitboxSize,
-		Vector2 bulletHitboxSize,
-		Vector2 spawnOffset,
-		float secondsInterval,
-		float deltaTime,
-		float maxSpeed,
-		int bulletAmount
-	);
-
 	// ----------------------------- Erase bullets ---------------------------
+
 	void EraseOffscreen(
 		std::vector<Bullet>& bullets,
 		float deltaTime
@@ -60,6 +50,8 @@ namespace BP {
 		float secondsInterval,
 		float deltaTime
 	);
+
+	// ----------------------------- Erase bullets (PlayerHit)----------------
 
 	void EraseOffscreen_PlayerHit(
 		std::vector<Bullet>& bullets,

@@ -1,6 +1,9 @@
 #include "Bullets/straight.h"
 
 namespace Straight {
+
+	// ----------------------------- Erase bullets -----------------------------
+													
 	void UpdateOffscreen(
 		std::vector<Bullet>& bullets,
 		float deltaTime,

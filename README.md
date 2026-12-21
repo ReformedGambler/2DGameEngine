@@ -54,17 +54,17 @@ main							# Main entry point into the game loop
 
 To-do:
 (high-priority)
-* Make EnemyAttackController inherit from AttackController
 * Make all bullets use the same brush for rendering its own hitboxes
 * Add functionality of rendering sprites
 * Add functionality of rendering animations
 
 (medium-priority)
-* Make a "pass a function into a function" function to make the delay easier in EnemyAttackController
 * Make DebugRender() function reusable
 * Make Game object automatically instantiate entities
 * Make Game object automatically update multiple enemies
 * Make Game object set pointers for entities during runtime
+* Make base Enemies class for Enemy to form an is-an relationship
+* Make EnemyAttackController inherit from AttackController
 
 (low-priority)
 * Add Enemy destructor
@@ -73,9 +73,11 @@ To-do:
 * Create a config struct for bullet-patterns
 
 Normal updates:
-1. Used lambda to create a function that makes attack-sequencing easier (automatically resets delay).
-2. Used clearer naming of functions suhc as "currentDelay", "requiredDelay", and "nextPhase".
-3. Added another RightBarrage attack 5 seconds after the first one.
+1. Renamed Execute() EnemyAttackController function to DelayedExecute()
+2. Created function DelayedExecute() which uses lambda for easier delayed attacks in each UniqueAttack
+3. Removed SpawnMultiple()
+4. Modified RightBarrage to shoot a few bullets at different speeds and position.y
+5. Modified EnemyAttackController to perform 2 attacks
 
 Problem updates:
 1. ...

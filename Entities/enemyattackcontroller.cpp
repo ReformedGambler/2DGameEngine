@@ -1,6 +1,6 @@
 #include "Entities/enemyattackcontroller.h"
 
-void EnemyAttackController::Execute(
+void EnemyAttackController::DelayedExecute(
 	float requiredDelay,
 	std::function<void()> action,
 	int nextPhase) {
@@ -16,9 +16,9 @@ void EnemyAttackController::Update(float deltaTime) {
 
 	switch (phaseProgress) {
 	case 0:
-		Execute(
+		DelayedExecute(
 			0.0f,
-			[this]() {	// Use lambda: [this] allows lambda to access EnemyAttackController object's members by capturing the object's ptr
+			[this]() {
 				attackSystem->AddAttack(
 					std::make_unique<RightBarrage>(),
 					owner,
@@ -28,9 +28,10 @@ void EnemyAttackController::Update(float deltaTime) {
 			1
 		);
 		break;
+
 	case 1:
-		Execute(
-			5.0f,
+		DelayedExecute(
+			1.0f,
 			[this]() {
 				attackSystem->AddAttack(
 					std::make_unique<RightBarrage>(),
@@ -41,6 +42,7 @@ void EnemyAttackController::Update(float deltaTime) {
 			2
 		);
 		break;
+
 	case 2:
 		break;
 	}

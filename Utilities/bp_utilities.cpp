@@ -1,11 +1,12 @@
 #include "bp_utilities.h"
 
 namespace BP {
-	// ---------------------------- Spawn bullets ----------------------------
 	Vector2 SetSpawnOffset(
 		Vector2 offset) {
 		return offset;
 	}
+
+	// ---------------------------- Spawn bullets ----------------------------
 
 	void SpawnOne(
 		std::vector<Bullet>& bullets,
@@ -31,36 +32,8 @@ namespace BP {
 		);
 	}
 
-	void SpawnMultiple(
-		std::vector<Bullet>& bullets,
-		Vector2 enemyPosition,
-		Vector2 enemyHitboxSize,
-		Vector2 bulletHitboxSize,
-		Vector2 spawnOffset,
-		float secondsInterval,
-		float deltaTime,
-		float maxSpeed,
-		int bulletAmount) {
-		for (int i = 0; i < bulletAmount; i++) {
-			Vector2 spawn(
-				enemyPosition.x + enemyHitboxSize.x / 2.0f
-				+ spawnOffset.x - bulletHitboxSize.x / 2.0f,
-
-				enemyPosition.y + enemyHitboxSize.y / 2.0f
-				+ spawnOffset.y
-			);
-			bullets.emplace_back(
-				spawn,
-				Vector2(
-					bulletHitboxSize.x,
-					bulletHitboxSize.y),
-				maxSpeed,
-				0.0f
-			);
-		}
-	}
-
 	// ----------------------------- Erase bullets ----------------------------
+
 	void EraseOffscreen(
 		std::vector<Bullet>& bullets,
 		float deltaTime) {

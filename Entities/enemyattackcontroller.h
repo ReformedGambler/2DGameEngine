@@ -24,7 +24,7 @@ public:
 		player = p;
 	}
 
-	void Execute(
+	void DelayedExecute(
 		float requiredDelay,
 		std::function<void()> function,
 		int nextPhase
