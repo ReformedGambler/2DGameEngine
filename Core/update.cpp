@@ -1,6 +1,4 @@
 #include "Core/update.h"
-#include "Entities/player.h"
-#include "Entities/enemy.h"
 
 LARGE_INTEGER counter{};
 LARGE_INTEGER frequency{};
@@ -25,14 +23,4 @@ void UpdateTimer() {
 		);
 
 	previousCounter = currentCounter;
-}
-
-void Update(
-	Player& player,
-	Enemy& enemy,
-	AttackManagementSystem& attackSystem) {
-	UpdateTimer();
-	player.Update(deltaTime);
-	enemy.Update(deltaTime);
-	attackSystem.Update(deltaTime);
 }

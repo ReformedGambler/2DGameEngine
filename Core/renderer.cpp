@@ -58,21 +58,3 @@ void WhiteBackground() {
     renderTarget->Clear(
         D2D1::ColorF(D2D1::ColorF::White));
 }
-
-void Render(
-    Player& player,
-    Enemy& enemy,
-    AttackManagementSystem& attackSystem) {
-    renderTarget->BeginDraw();
-    ScalingFactor();
-    WhiteBackground();
-
-    // Debug Rendering
-    if (debugRender) {
-        player.DebugRender();
-        enemy.DebugRender();
-        attackSystem.DebugRender();
-    }
-
-    renderTarget->EndDraw();
-}

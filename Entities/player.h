@@ -26,7 +26,8 @@ public:
 	const float maxFallSpeed{ 300.0f };
 	const float gravity{ 500.0f };
 
-	Player(Vector2 position,
+	Player(
+		Vector2 position,
 		Vector2 hitboxSize,
 		float maxSpeed,
 		float health,
@@ -37,7 +38,6 @@ public:
 
 	void Update(float deltaTime);
 	void Render();
-
 	void DebugRender();
 };
 

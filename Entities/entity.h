@@ -12,7 +12,8 @@ public:
 	float health;
 	float damage;
 
-	Entity(Vector2 position,
+	Entity(
+		Vector2 position,
 		Vector2 hitboxSize,
 		float maxSpeed,
 		float health,
@@ -24,6 +25,7 @@ public:
 
 	void Update(float deltaTime);
 	void Render();
+	void DebugRender();
 };
 
 #endif

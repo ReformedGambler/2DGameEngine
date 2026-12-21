@@ -2,11 +2,6 @@
 #define GAMEENGINE_RENDERER_H
 
 #include <d2d1.h>
-#include "Core/update.h"
-
-class Player;
-class Enemy;
-class AttackManagementSystem;
 
 extern ID2D1Factory* factory;
 extern ID2D1HwndRenderTarget* renderTarget;
@@ -18,10 +13,6 @@ float CalculateScalingFactor();
 HRESULT D2D1CreateFactory();
 bool InitDirect2D(HWND hwnd);
 void ScalingFactor();
-void Render(
-	Player& player,
-	Enemy& enemy,
-	AttackManagementSystem& attackSystem
-);
+void WhiteBackground();
 
 #endif

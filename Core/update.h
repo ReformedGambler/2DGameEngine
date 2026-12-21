@@ -4,23 +4,12 @@
 #include <Windows.h>
 #include <cmath>
 
-class Player;
-class Enemy;
-class AttackManagementSystem;
-
-inline float deltaTime{};
-
 // 1280x720 is the base measurements
 // Scaling factor multiplies it automatically
 
+inline float deltaTime{};
+
 void InitTimer();
 void UpdateTimer();
-//void BulletMovement();
-//bool AABBCheck();
-void Update(
-	Player& player,
-	Enemy& enemy,
-	AttackManagementSystem& attackSystem
-);
 
 #endif

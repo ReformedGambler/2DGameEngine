@@ -7,9 +7,9 @@ This project is an exploration into game engine architecture, graphics programmi
 and low-level game development.
 
 # Non-core
-1) Bullet is a reusable structure of code that I will use in future projects for projectiles.
-2) Each UniqueAttack object manages its own bullets.
-3) AttackManagementSystem object manages memory-handling, updating and rendering of all unique-attacks.
+1. Bullet is a reusable structure of code that I will use in future projects for projectiles.
+2. Each UniqueAttack object manages its own bullets.
+3. AttackManagementSystem object manages memory management, updating and rendering of all unique-attacks.
 
 Status: Under active development
 
@@ -17,17 +17,17 @@ Status: Under active development
 ```
 main							# Main entry point into the game loop
 ├── Vector/
-|	├── vector2					# Base shared struct to store coordinates
+|	├── vector2					# Reusable 2D vector structure
 |
 ├── Entities/
 |	├── entity					# Base shared class for character objects to inherit 
 |	└── player					# Player class object
 |	└── playermovement			# Player movement input and physics
 |	└── enemy					# Enemy class object
-|	└── enemyattackcontroller	# Enemy's attack sequence (depend on states in the future)
+|	└── enemyattackcontroller	# Controls enemy's attack selection and execution (depend on states in the future)
 |
 ├──	Bullets/
-|	├── bullet					# Bullet properties
+|	├── bullet					# Defines bullet properties
 |	└── straight				# Straight bullet-pattern-specific reusable functions
 |	└── spiral					# Spiral bullet-pattern-specific functionality
 |	└── uniqueattack			# Base class for unique-attack specific functionality (control bullets)
@@ -40,46 +40,62 @@ main							# Main entry point into the game loop
 |	├── collision				# Container of reusable collision functions
 |
 ├── Systems/
-|	├── attackmanagementsystem	# Object that manages memory-handling, updating, and rendering each unique-attack
+|	├── attackmanagementsystem	# Object that manages memory management, updating, and rendering each unique-attack
 |
 ├── Core/
-|	├── renderer				# Main Rendering functions (currently renders hitboxes only)
-|	└── update					# Main Update functions (updates deltaTime and entities)
+|	├── renderer				# Rendering functions (provides functions for rendering)
+|	└── update					# Update functions (provides functions for initializing and updating deltaTime)
 |	└── window					# Boilerplate for window application
+|	└── game					# Handles initialization, updating, and rendering of all objects
 |
 ├── Utilities/
-|	├── bp_utilities			# Container of reusable bullet-spawning, memory-handling, and player collision functions
+|	├── bp_utilities			# Container of reusable bullet-spawning, memory management, and player collision functions
 ```
 
 To-do:
 (high-priority)
-* Create a game object that automatically instantiates entities
-
-(medium-priority)
+* Update normal updates list
 * Make all bullets use the same brush for rendering its own hitboxes
-
-(low-priority)
-* Work on making spiral bullet-pattern to work
-* Create a config struct for bullet-patterns
 * Add functionality of rendering sprites
 * Add functionality of rendering animations
-* Make EnemyAttackController inherit from AttackController
+
+(medium-priority)
 * Make a "pass a function into a function" function to make the delay easier
+* Make DebugRender() function reusable
+* Make Game object automatically instantiate entities
+* Make Game object automatically update multiple enemies
+* Make Game object set pointers for entities during runtime
+
+(low-priority)
+* Make EnemyAttackController inherit from AttackController
+* Work on making spiral bullet-pattern to work
+* Create a config struct for bullet-patterns
 
 Normal updates:
-1) Removed redundant secondsInterval parameter in bp_utilities for EraseOffscreen functions.
-2) Removed redundant SpawnBulletsContinuously functions in bp_utilities.
-3) Completed the EnemyAttackController which uses switch case and AttackManagementSystem's AddAttack().
-4) Created a SetAttackControllerConfig() function in EnemyAttackController so that when it instantiates it has to set its ownership.
+1. Added Game object files
+2. Used "std::unique_ptr<...> ...;" to store a single object at a time
+3. Used "std::make_unique<...>(...);" to create and own a single object at a time
+4. update.h now provides functions for initializing and updating deltaTime in game.h
+5. renderer.h now provides functions for rendering in game.h
+6. Game object now centralizes Init(), Update(), and Render()
 
 Problem updates:
-1) // Enemy's Responsibilities
-Problem: The enemy object still has to call the push_back in update.
+1. Object Lifetime
+Problem: When I tried initializing the player and enemy objects, it went out of scope and destroyed
+them. Then it gave me a memory error when I tried running the app because my pointers were dangling.
 
-Solution: Create an abstraction layer between Enemy and the AttackManagementSystem called
-EnemyAttackController (will inherit from AttackController in the future).
+Example:
+void Game::InitPlayer() {		ENTER SCOPE
+	Player player(
+		playerSpawnPosition,
+		playerHitboxSize,
+		playerMaxSpeed,
+		playerHealth,
+		playerDamage
+	);
+}								EXIT SCOPE (player is destroyed)
+Therefore, player is still pointing to garbage.
 
-Outcome: Now the user just has to AddAttack() into the EnemyAttackController for the attack sequence
-and can also use the delay variable to wait for however long (create a "pass a function into a
-function" function to make the delay easier in the future). Then in Enemy, call
-"attackController.Update(deltaTime);".
+Solution: Use "std::unique_ptr<...> ...;", then std::make_unique<...>(...). 
+
+Outcome: Game takes ownership of the dynamically allocated objects.

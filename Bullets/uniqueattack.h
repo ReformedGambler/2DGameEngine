@@ -6,6 +6,9 @@
 #include "Vector/vector2.h"
 #include "Bullets/bullet.h"
 
+class Enemy;
+class Player;
+
 class UniqueAttack {
 protected:
 	std::vector<Bullet> bullets;

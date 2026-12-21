@@ -16,6 +16,8 @@ add_executable(GameEngine2D WIN32
 	Core/renderer.h
 	Core/update.cpp
 	Core/update.h
+	Core/game.cpp
+	Core/game.h
 
 	Vector/vector2.cpp
 	Vector/vector2.h
