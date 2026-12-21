@@ -1,6 +1,8 @@
 #ifndef GAMEENGINE_ENEMYATTACKCONTROLLER_H
 #define GAMEENGINE_ENEMYATTACKCONTROLLER_H
 
+#include <functional>
+
 #include "Systems/attackmanagementsystem.h"
 
 class EnemyAttackController {
@@ -10,7 +12,7 @@ private:
 	Player* player{ nullptr };
 
 	int phaseProgress{};
-	float delay{};
+	float currentDelay{};
 
 public:
 	void SetAttackControllerConfig(
@@ -22,6 +24,12 @@ public:
 		player = p;
 	}
 
+	void Execute(
+		float requiredDelay,
+		std::function<void()> function,
+		int nextPhase
+	);
+	
 	void Update(float deltaTime);
 };
 

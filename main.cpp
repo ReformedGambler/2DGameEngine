@@ -1,8 +1,4 @@
 #include "Core/window.h"
-#include "Core/update.h"
-#include "Core/renderer.h"
-//#include "Entities/player.h"
-//#include "Entities/enemy.h"
 #include "Core/game.h"
 
 int WINAPI WinMain(

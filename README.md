@@ -54,48 +54,35 @@ main							# Main entry point into the game loop
 
 To-do:
 (high-priority)
-* Update normal updates list
+* Make EnemyAttackController inherit from AttackController
 * Make all bullets use the same brush for rendering its own hitboxes
 * Add functionality of rendering sprites
 * Add functionality of rendering animations
 
 (medium-priority)
-* Make a "pass a function into a function" function to make the delay easier
+* Make a "pass a function into a function" function to make the delay easier in EnemyAttackController
 * Make DebugRender() function reusable
 * Make Game object automatically instantiate entities
 * Make Game object automatically update multiple enemies
 * Make Game object set pointers for entities during runtime
 
 (low-priority)
-* Make EnemyAttackController inherit from AttackController
+* Add Enemy destructor
+* Add Player destructor
 * Work on making spiral bullet-pattern to work
 * Create a config struct for bullet-patterns
 
 Normal updates:
-1. Added Game object files
-2. Used "std::unique_ptr<...> ...;" to store a single object at a time
-3. Used "std::make_unique<...>(...);" to create and own a single object at a time
-4. update.h now provides functions for initializing and updating deltaTime in game.h
-5. renderer.h now provides functions for rendering in game.h
-6. Game object now centralizes Init(), Update(), and Render()
+1. Used lambda to create a function that makes attack-sequencing easier (automatically resets delay).
+2. Used clearer naming of functions suhc as "currentDelay", "requiredDelay", and "nextPhase".
+3. Added another RightBarrage attack 5 seconds after the first one.
 
 Problem updates:
-1. Object Lifetime
-Problem: When I tried initializing the player and enemy objects, it went out of scope and destroyed
-them. Then it gave me a memory error when I tried running the app because my pointers were dangling.
+1. ...
+Problem: ...
 
-Example:
-void Game::InitPlayer() {		ENTER SCOPE
-	Player player(
-		playerSpawnPosition,
-		playerHitboxSize,
-		playerMaxSpeed,
-		playerHealth,
-		playerDamage
-	);
-}								EXIT SCOPE (player is destroyed)
-Therefore, player is still pointing to garbage.
+Example: ...
 
-Solution: Use "std::unique_ptr<...> ...;", then std::make_unique<...>(...). 
+Solution: ...
 
-Outcome: Game takes ownership of the dynamically allocated objects.
+Outcome: ...
