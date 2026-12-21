@@ -5,17 +5,14 @@
 #include <cmath>
 
 #include "Entities/entity.h"
-#include "Systems/attackmanagementsystem.h"
+#include "Entities/enemyattackcontroller.h"
 
 class Enemy : public Entity {
 private:
 	ID2D1SolidColorBrush* brush{};
-	AttackManagementSystem* attackSystem{ nullptr };
-	Player* player{ nullptr };
+	EnemyAttackController attackController;
 
 public:
-	float attackDelay{};
-
 	Enemy(
 		Vector2 position,
 		Vector2 hitboxSize,
@@ -24,12 +21,15 @@ public:
 		float damage
 	);
 
-	void SetAttackSystem(AttackManagementSystem* system) {
-		attackSystem = system;
-	}
-
-	void SetPlayer(Player* p) {
-		player = p;
+	void SetAttackControllerConfig(
+		AttackManagementSystem* attackSystem,
+		Enemy* o,
+		Player* p) {
+		attackController.SetAttackControllerConfig(
+			attackSystem,
+			o,
+			p
+		);
 	}
 
 	Vector2 GetPosition();

@@ -9,7 +9,6 @@ namespace Straight {
 	// ----------------------------- Erase bullets normally -------------------
 	void UpdateOffscreen(
 		std::vector<Bullet>& bullets,
-		float secondsInterval,
 		float deltaTime,
 		Vector2 direction
 	);
@@ -23,7 +22,6 @@ namespace Straight {
 
 	void UpdateOffscreen_PlayerHit(
 		std::vector<Bullet>& bullets,
-		float secondsInterval,
 		float deltaTime,
 		Vector2 direction,
 		Player* player

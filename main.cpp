@@ -27,8 +27,11 @@ int WINAPI WinMain(
 			1.0f
 		);
 		AttackManagementSystem attackSystem;
-		enemy.SetAttackSystem(&attackSystem);
-		enemy.SetPlayer(&player);
+		enemy.SetAttackControllerConfig(
+			&attackSystem,
+			&enemy,
+			&player
+		);
 
 		while (ProcessMessages()) {
 			Update(player, enemy, attackSystem);

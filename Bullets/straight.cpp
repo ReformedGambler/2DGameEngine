@@ -3,7 +3,6 @@
 namespace Straight {
 	void UpdateOffscreen(
 		std::vector<Bullet>& bullets,
-		float secondsInterval,
 		float deltaTime,
 		Vector2 direction) {
 		for (auto& bullet : bullets) {
@@ -12,7 +11,6 @@ namespace Straight {
 		}
 		BP::EraseOffscreen(
 			bullets,
-			secondsInterval,
 			deltaTime
 		);
 	}
@@ -38,7 +36,6 @@ namespace Straight {
 
 	void UpdateOffscreen_PlayerHit(
 		std::vector<Bullet>& bullets,
-		float secondsInterval,
 		float deltaTime,
 		Vector2 direction,
 		Player* player) {
@@ -48,7 +45,6 @@ namespace Straight {
 		}
 		BP::EraseOffscreen_PlayerHit(
 			bullets,
-			secondsInterval,
 			deltaTime,
 			player
 		);

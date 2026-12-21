@@ -24,8 +24,7 @@ void AttackManagementSystem::Update(float deltaTime) {
 	for (auto& attack : attacks) {
 		attack->Update(deltaTime);
 	}
-	RemoveAttack();
-	OutputDebugStringW(std::to_wstring(attacks.size()).c_str());	// Used to check size of attacks
+	RemoveAttack();	// Automatically remove finished and empty attacks
 }
 
 void AttackManagementSystem::Render() {

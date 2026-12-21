@@ -60,62 +60,9 @@ namespace BP {
 		}
 	}
 
-	void SpawnOneContinuously(
-		std::vector<Bullet>& bullets,
-		Vector2 enemyPosition,
-		Vector2 enemyHitboxSize,
-		Vector2 bulletHitboxSize,
-		Vector2 spawnOffset,
-		float secondsInterval,
-		float deltaTime,
-		float& shootTimer,
-		float maxSpeed) {
-		shootTimer += deltaTime;
-		if (shootTimer >= secondsInterval) {
-			SpawnOne(
-				bullets,
-				enemyPosition,
-				enemyHitboxSize,
-				bulletHitboxSize,
-				spawnOffset,
-				maxSpeed
-			);
-			shootTimer = { 0.0f };
-		}
-	}
-
-	void SpawnMultipleContinuously(
-		std::vector<Bullet>& bullets,
-		Vector2 enemyPosition,
-		Vector2 enemyHitboxSize,
-		Vector2 bulletHitboxSize,
-		Vector2 spawnOffset,
-		float secondsInterval,
-		float deltaTime,
-		float& shootTimer,
-		float maxSpeed,
-		int bulletAmount) {
-		shootTimer += deltaTime;
-		if (shootTimer >= secondsInterval) {
-			SpawnMultiple(
-				bullets,
-				enemyPosition,
-				enemyHitboxSize,
-				bulletHitboxSize,
-				spawnOffset,
-				secondsInterval,
-				deltaTime,
-				maxSpeed,
-				bulletAmount
-			);
-			shootTimer = { 0.0f };
-		}
-	}
-
 	// ----------------------------- Erase bullets ----------------------------
 	void EraseOffscreen(
 		std::vector<Bullet>& bullets,
-		float secondsInterval,
 		float deltaTime) {
 		for (auto it = bullets.begin(); it != bullets.end();) {
 			if (it->IsOffScreen()) {
@@ -145,7 +92,6 @@ namespace BP {
 
 	void EraseOffscreen_PlayerHit(
 		std::vector<Bullet>& bullets,
-		float secondsInterval,
 		float deltaTime,
 		Player* player) {
 		for (auto it = bullets.begin(); it != bullets.end();) {

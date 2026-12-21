@@ -46,14 +46,7 @@ Vector2 Enemy::GetHitboxSize() {
 }
 
 void Enemy::Update(float deltaTime) {
-	attackDelay += deltaTime;
-	if (attackDelay >= 0.5f) {
-		attackSystem->AddAttack(
-			std::make_unique<RightBarrage>(),
-			this,
-			player);
-		attackDelay = 0.0f;
-	}
+	attackController.Update(deltaTime);
 }
 
 void Enemy::Render() {}

@@ -16,7 +16,7 @@ private:
 	std::vector<std::unique_ptr<UniqueAttack>> attacks;
 
 public:
-	// Use this in EnemyAttackController class object
+	// Use this in AttackController class object
 	void AddAttack(
 		std::unique_ptr<UniqueAttack> attacks,
 		Enemy* owner,

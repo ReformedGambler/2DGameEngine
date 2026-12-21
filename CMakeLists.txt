@@ -28,6 +28,8 @@ add_executable(GameEngine2D WIN32
 	Entities/playermovement.h
 	Entities/enemy.cpp
 	Entities/enemy.h
+	Entities/enemyattackcontroller.cpp
+	Entities/enemyattackcontroller.h
 
 	Bullets/bullet.cpp
 	Bullets/bullet.h
@@ -47,7 +49,7 @@ add_executable(GameEngine2D WIN32
 	Physics/physics.h
 
 	Collision/collision.cpp
-	Collision/collision.h "Entities/enemyattackcontroller.cpp" "Entities/enemyattackcontroller.h")
+	Collision/collision.h)
 
 target_include_directories(GameEngine2D PRIVATE .)
 target_link_libraries(GameEngine2D PRIVATE d2d1)

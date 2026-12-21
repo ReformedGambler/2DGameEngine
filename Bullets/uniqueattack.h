@@ -11,6 +11,7 @@ protected:
 	std::vector<Bullet> bullets;
 	Enemy* owner{ nullptr };
 	Player* player{ nullptr };
+	float delay{};
 	bool isFinished{ false };
 
 public:

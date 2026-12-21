@@ -24,7 +24,7 @@ main							# Main entry point into the game loop
 |	└── player					# Player class object
 |	└── playermovement			# Player movement input and physics
 |	└── enemy					# Enemy class object
-|	└── enemyattackcontroller	# (WIP)
+|	└── enemyattackcontroller	# Enemy's attack sequence (depend on states in the future)
 |
 ├──	Bullets/
 |	├── bullet					# Bullet properties
@@ -53,39 +53,33 @@ main							# Main entry point into the game loop
 
 To-do:
 (high-priority)
-* Add another abstraction layer so that enemy does not have to call push_back
-* Create EnemyAttackController and use case and push_back
+* Create a game object that automatically instantiates entities
 
 (medium-priority)
-* Create a game object that automatically instantiates entities
+* Make all bullets use the same brush for rendering its own hitboxes
 
 (low-priority)
 * Work on making spiral bullet-pattern to work
 * Create a config struct for bullet-patterns
 * Add functionality of rendering sprites
 * Add functionality of rendering animations
+* Make EnemyAttackController inherit from AttackController
+* Make a "pass a function into a function" function to make the delay easier
 
 Normal updates:
-1) Cleaned up code to keep it consistent, now sets owner and player pointers through functions.
-2) Added enemyattackcontroller files
-3) Fixed the memory leak where unique attacks are always getting added to the AttackManagementSystem
-in definitely.
+1) Removed redundant secondsInterval parameter in bp_utilities for EraseOffscreen functions.
+2) Removed redundant SpawnBulletsContinuously functions in bp_utilities.
+3) Completed the EnemyAttackController which uses switch case and AttackManagementSystem's AddAttack().
+4) Created a SetAttackControllerConfig() function in EnemyAttackController so that when it instantiates it has to set its ownership.
 
 Problem updates:
-1) // Memory Leak
-Problem: Adding UniqueAttack to AttackManagementSystem indefinitely. The bullets get erased but
-each UniqueAttack object still exists in the AttackManagementSystem vector.
-
-Solution: Create a function that returned a bool when the attack is finished spawning all bullets,
-then when all bullets are erased, IsDone() returns true. Then in AttackManagementSystem, loop through
-the attacks vector to remove finished and empty attacks.
-
-Outcome: In this version of the game engine, it attacks.size() stabilizes at 13 unique attacks in the
-attacks vector.
-
-2) // Enemy's Responsibilities
+1) // Enemy's Responsibilities
 Problem: The enemy object still has to call the push_back in update.
 
-Solution: ...
+Solution: Create an abstraction layer between Enemy and the AttackManagementSystem called
+EnemyAttackController (will inherit from AttackController in the future).
 
-Outcome: ...
+Outcome: Now the user just has to AddAttack() into the EnemyAttackController for the attack sequence
+and can also use the delay variable to wait for however long (create a "pass a function into a
+function" function to make the delay easier in the future). Then in Enemy, call
+"attackController.Update(deltaTime);".

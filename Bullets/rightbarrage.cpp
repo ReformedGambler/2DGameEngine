@@ -13,14 +13,31 @@ void RightBarrage::Update(float deltaTime) {
 			spawnPosition,
 			100.0f
 		);
-		attackProgress = 1;	// Use assignment for easier reading
+		attackProgress = 1;
+		break;
+
 	case 1:
+		if (delay >= 1.0f) {
+			BP::SpawnOne(
+				bullets,
+				owner->GetPosition(),
+				owner->GetHitboxSize(),
+				Vector2(5.0f, 5.0f),
+				spawnPosition,
+				100.0f
+			);
+			attackProgress = 2;
+		}
+		break;
+
+	case 2:
 		isFinished = true;
 		break;
 	}
+
+	delay += deltaTime;
 	Straight::UpdateOffscreen_PlayerHit(
 		bullets,
-		0.5f,
 		deltaTime,
 		Vector2(1.0f, 0.0f),
 		player
