@@ -7,7 +7,7 @@
 #include <algorithm>
 
 #include "Entities/entity.h"
-#include "Entities/playermovement.h"
+#include "Entities/Player/playermovement.h"
 
 class Player : public Entity {
 private:

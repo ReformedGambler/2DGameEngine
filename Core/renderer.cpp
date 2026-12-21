@@ -1,6 +1,6 @@
 #include "Core/renderer.h"
-#include "Entities/player.h"
-#include "Entities/enemy.h"
+#include "Entities/Player/player.h"
+#include "Entities/Enemy/enemy.h"
 
 ID2D1Factory* factory{ nullptr };
 ID2D1HwndRenderTarget* renderTarget{ nullptr };

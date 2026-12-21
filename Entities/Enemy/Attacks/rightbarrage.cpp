@@ -1,6 +1,5 @@
-#include "Bullets/rightbarrage.h"
-#include "Entities/enemy.h"
-#include "Entities/player.h"
+#include "Entities/Enemy/Attacks/rightbarrage.h"
+#include "Entities/Enemy/enemy.h"
 
 void RightBarrage::Update(float deltaTime) {
 	currentDelay += deltaTime;

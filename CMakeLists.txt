@@ -24,14 +24,18 @@ add_executable(GameEngine2D WIN32
 
 	Entities/entity.cpp
 	Entities/entity.h
-	Entities/player.cpp
-	Entities/player.h
-	Entities/playermovement.cpp
-	Entities/playermovement.h
-	Entities/enemy.cpp
-	Entities/enemy.h
-	Entities/enemyattackcontroller.cpp
-	Entities/enemyattackcontroller.h
+
+	Entities/Player/player.cpp
+	Entities/Player/player.h
+	Entities/Player/playermovement.cpp
+	Entities/Player/playermovement.h
+
+	Entities/Enemy/enemy.cpp
+	Entities/Enemy/enemy.h
+	Entities/Enemy/Attacks/enemyattackcontroller.cpp
+	Entities/Enemy/Attacks/enemyattackcontroller.h
+	Entities/Enemy/Attacks/rightbarrage.cpp
+	Entities/Enemy/Attacks/rightbarrage.h
 
 	Bullets/bullet.cpp
 	Bullets/bullet.h
@@ -41,8 +45,6 @@ add_executable(GameEngine2D WIN32
 	#spiral.h
 	Bullets/uniqueattack.cpp
 	Bullets/uniqueattack.h
-	Bullets/rightbarrage.cpp
-	Bullets/rightbarrage.h
 
 	Utilities/bp_utilities.cpp
 	Utilities/bp_utilities.h

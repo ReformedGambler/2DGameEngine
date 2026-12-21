@@ -1,4 +1,4 @@
-#include "Entities/enemyattackcontroller.h"
+#include "Entities/Enemy/Attacks/enemyattackcontroller.h"
 
 void EnemyAttackController::DelayedExecute(
 	float requiredDelay,

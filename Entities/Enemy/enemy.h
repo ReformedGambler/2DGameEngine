@@ -5,7 +5,7 @@
 #include <cmath>
 
 #include "Entities/entity.h"
-#include "Entities/enemyattackcontroller.h"
+#include "Entities/Enemy/Attacks/enemyattackcontroller.h"
 
 class Enemy : public Entity {
 private:

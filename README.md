@@ -15,41 +15,47 @@ Status: Under active development
 
 # Architecture Overview (.cpp and .h files):
 ```
-main							# Main entry point into the game loop
+main									# Main entry point into the game loop
 ├── Vector/
-|	├── vector2					# Reusable 2D vector structure
+|	└── vector2							# Reusable 2D vector structure
 |
 ├── Entities/
-|	├── entity					# Base shared class for character objects to inherit 
-|	└── player					# Player class object
-|	└── playermovement			# Player movement input and physics
-|	└── enemy					# Enemy class object
-|	└── enemyattackcontroller	# Controls enemy's attack selection and execution (depend on states in the future)
+|	├── Enemy/
+|	|	├── enemy						# Enemy class object
+|	|	|
+|	|	└── Attacks/
+|	|		├── rightbarrage			# Inherited from UniqueAttack class and is a unique attack for Enemy
+|	|		└──	enemyattackcontroller	# Controls enemy's attack selection and execution (depend on states in the future)
+|	|
+|	├──	Player
+|	|	├── player						# Player class object
+|	|	└── playermovement				# Player movement input and physics
+|	|
+|	└── entity							# Base shared class for character objects to inherit 
 |
 ├──	Bullets/
-|	├── bullet					# Defines bullet properties
-|	└── straight				# Straight bullet-pattern-specific reusable functions
-|	└── spiral					# Spiral bullet-pattern-specific functionality
-|	└── uniqueattack			# Base class for unique-attack specific functionality (control bullets)
-|	└── rightbarrage			# Inherited from UniqueAttack class and is a unique attack
+|	├── bullet							# Defines bullet properties
+|	└── straight						# Straight bullet-pattern-specific reusable functions
+|	└── spiral							# Spiral bullet-pattern-specific functionality
+|	└── uniqueattack					# Base class for unique-attack specific functionality (control bullets)			
 |
 ├── Physics/
-|	├── physics					# Container of reusable physics functions
+|	└── physics							# Container of reusable physics functions
 |
 ├── Collision/
-|	├── collision				# Container of reusable collision functions
+|	└── collision						# Container of reusable collision functions
 |
 ├── Systems/
-|	├── attackmanagementsystem	# Object that manages memory management, updating, and rendering each unique-attack
+|	└── attackmanagementsystem			# Object that manages memory management, updating, and rendering each unique-attack
 |
 ├── Core/
-|	├── renderer				# Rendering functions (provides functions for rendering)
-|	└── update					# Update functions (provides functions for initializing and updating deltaTime)
-|	└── window					# Boilerplate for window application
-|	└── game					# Handles initialization, updating, and rendering of all objects
+|	├── renderer						# Rendering functions (provides functions for rendering)
+|	└── update							# Update functions (provides functions for initializing and updating deltaTime)
+|	└── window							# Boilerplate for window application
+|	└── game							# Handles initialization, updating, and rendering of all objects
 |
 ├── Utilities/
-|	├── bp_utilities			# Container of reusable bullet-spawning, memory management, and player collision functions
+|	└── bp_utilities					# Container of reusable bullet-spawning, memory management, and player collision functions
 ```
 
 To-do:
@@ -73,11 +79,9 @@ To-do:
 * Create a config struct for bullet-patterns
 
 Normal updates:
-1. Renamed Execute() EnemyAttackController function to DelayedExecute()
-2. Created function DelayedExecute() which uses lambda for easier delayed attacks in each UniqueAttack
-3. Removed SpawnMultiple()
-4. Modified RightBarrage to shoot a few bullets at different speeds and position.y
-5. Modified EnemyAttackController to perform 2 attacks
+1. Added Enemy and Player folders 
+2. Enemy folder now contains rightbarrage and enemyattackcontroller files
+3. Specified that RightBarrage is for Enemy specifically in README.md
 
 Problem updates:
 1. ...

@@ -1,4 +1,4 @@
-#include "Entities/enemy.h"
+#include "Entities/Enemy/enemy.h"
 
 Enemy::Enemy(
 	Vector2 position,

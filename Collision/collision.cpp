@@ -1,6 +1,6 @@
 #include "Collision/collision.h"
 
-#include "Entities/player.h"
+#include "Entities/Player/player.h"
 #include "Bullets/bullet.h"
 
 namespace Collision {

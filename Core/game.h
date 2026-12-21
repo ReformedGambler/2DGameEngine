@@ -4,8 +4,8 @@
 #include "Core/update.h"
 #include "Core/renderer.h"
 
-#include "Entities/enemy.h"
-#include "Entities/player.h"
+#include "Entities/Enemy/enemy.h"
+#include "Entities/Player/player.h"
 
 class Game {
 private:

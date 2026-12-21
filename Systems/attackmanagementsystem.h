@@ -9,7 +9,7 @@
 
 #include "Utilities/bp_utilities.h"
 #include "Bullets/uniqueattack.h"
-#include "Bullets/rightbarrage.h"
+#include "Entities/Enemy/Attacks/rightbarrage.h"
 
 class AttackManagementSystem {
 private:

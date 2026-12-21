@@ -1,4 +1,4 @@
-#include "Entities/player.h"
+#include "Entities/Player/player.h"
 
 Player::Player(
 	Vector2 position,
