@@ -57,3 +57,10 @@ add_executable(GameEngine2D WIN32
 
 target_include_directories(GameEngine2D PRIVATE .)
 target_link_libraries(GameEngine2D PRIVATE d2d1)
+
+# Added this as adviced from Claude to check for warnings
+if (MSVC)
+	target_compile_options(GameEngine2D PRIVATE /W4 /w14265)
+else()
+	target_compile_options(GameEngine2D PRIVATE -Wall -Wextra -Wnon-virtual-dtor)
+endif()

@@ -66,11 +66,10 @@ To-do:
 
 (medium-priority)
 * Make DebugRender() function reusable
-* Make Game object automatically instantiate entities
-* Make Game object automatically update multiple enemies
-* Make Game object set pointers for entities during runtime
 * Make base Enemies class for Enemy to form an is-an relationship
 * Make EnemyAttackController inherit from AttackController
+* Make Game object automatically update multiple enemies
+* Make Game object set pointers for entities during runtime
 
 (low-priority)
 * Add Enemy destructor
@@ -78,17 +77,34 @@ To-do:
 * Work on making spiral bullet-pattern to work
 * Create a config struct for bullet-patterns
 
-Normal updates:
-1. Added Enemy and Player folders 
-2. Enemy folder now contains rightbarrage and enemyattackcontroller files
-3. Specified that RightBarrage is for Enemy specifically in README.md
+# Normal updates
+1. Added a virtual destructor to uniqueattack so that members get released
+2. Added a piece of code in CMakeLists.txt to check for warnings
 
-Problem updates:
-1. ...
-Problem: ...
+# Problem updates
+I used Claude to scan through my repo for bugs.
 
-Example: ...
+1. Memory leak which could cause undefined behaviour
+Problem: It only runs ~UniqueAttack and not ~RightBarrage. Hence, the extra variable is left hanging.
 
-Solution: ...
+Example:
+class RightBarrage : public UniqueAttack {
+public:
+	float extra{}; <- This is the hanging variable
+	void Update(float deltaTime) override;
+};
+C:\Users\nolon\source\repos\2DGameEngine\Bullets\uniqueattack.h(47): warning C4265: 'UniqueAttack': class has virtual functions, but its non-trivial destructor is not virtual; instances of this class may not be destructed correctly
+C:\Users\nolon\source\repos\2DGameEngine\Entities\Enemy\Attacks\rightbarrage.h(11): warning C4265: 'RightBarrage': class has virtual functions, but its non-trivial destructor is not virtual; instances of this class may not be destructed correctly
 
-Outcome: ...
+Solution: When creating base class objects, always add a virtual destructor.
+
+Outcome: ~RightBarrage is ran first the ~UniqueAttack is ran. So, the members get released properly.
+
+# Extra (for portfolio)
+I initially wanted to make uniqueattack.h to store a raw pointer of Enemies class which will be the
+base class that each Enemy variation derives from. However, I also want each Enemy variation to have
+its own attacks. Therefore, I made RightBarrage specifically for Enemy.
+
+I learnt from this memory leak which could cause undefined behaviour problem to always write down all
+the memory allocations to make sure that nothing is leaking. I also learnt that it is best practice to
+always add a virtual destructor for base class objects.

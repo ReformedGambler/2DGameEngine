@@ -42,6 +42,8 @@ public:
 	virtual void Update(float deltaTime);
 	virtual void Render();
 	virtual void DebugRender();
+
+	virtual ~UniqueAttack() = default;
 };
 
 #endif
