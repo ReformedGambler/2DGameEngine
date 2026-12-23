@@ -8,13 +8,14 @@ namespace BP {
 
 	// ---------------------------- Spawn bullets ----------------------------
 
-	void SpawnOne(
+	void SpawnOnEnemy(
 		std::vector<Bullet>& bullets,
 		Vector2 enemyPosition,
 		Vector2 enemyHitboxSize,
 		Vector2 bulletHitboxSize,
 		Vector2 spawnOffset,
-		float maxSpeed) {
+		float maxSpeed,
+		ID2D1SolidColorBrush* b) {
 		Vector2 spawn(
 			enemyPosition.x + enemyHitboxSize.x / 2.0f
 			+ spawnOffset.x - bulletHitboxSize.x / 2.0f,
@@ -22,13 +23,14 @@ namespace BP {
 			enemyPosition.y + enemyHitboxSize.y / 2.0f
 			+ spawnOffset.y
 		);
-		bullets.emplace_back(
+		bullets.emplace_back();
+		Bullet& bullet = bullets.back();
+		bullet.Init(
 			spawn,
-			Vector2(
-				bulletHitboxSize.x,
-				bulletHitboxSize.y),
+			bulletHitboxSize,
 			maxSpeed,
-			0.0f
+			0.0f,
+			b
 		);
 	}
 
@@ -52,7 +54,7 @@ namespace BP {
 		float secondsInterval,
 		float deltaTime) {
 		for (auto it = bullets.begin(); it != bullets.end();) {
-			if (it->lifetime >= secondsInterval) {
+			if (it->GetLifetime() >= secondsInterval) {
 				it = bullets.erase(it);
 			}
 			else {
@@ -83,7 +85,7 @@ namespace BP {
 		float deltaTime,
 		Player* player) {
 		for (auto it = bullets.begin(); it != bullets.end();) {
-			if (it->lifetime >= secondsInterval || it->IsHitPlayer(player)) {
+			if (it->GetLifetime() >= secondsInterval || it->IsHitPlayer(player)) {
 				it = bullets.erase(it);
 			}
 			else {

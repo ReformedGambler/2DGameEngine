@@ -29,13 +29,14 @@ namespace BP {
 
 	// ---------------------------- Spawn bullets ----------------------------
 
-	void SpawnOne(
+	void SpawnOnEnemy(
 		std::vector<Bullet>& bullets,
 		Vector2 enemyPosition,
 		Vector2 enemyHitboxSize,
 		Vector2 bulletHitboxSize,
 		Vector2 spawnOffset,
-		float maxSpeed
+		float maxSpeed,
+		ID2D1SolidColorBrush* b
 	);
 
 	// ----------------------------- Erase bullets ---------------------------

@@ -12,11 +12,13 @@ public:
 	void SetAttackControllerConfig(
 		AttackManagementSystem* attackSystem,
 		Enemy* o,
-		Player* p) {
+		Player* p,
+		ID2D1SolidColorBrush* b) {
 		attackController.SetAttackControllerConfig(
 			attackSystem,
 			o,
-			p
+			p,
+			b
 		);
 	}
 

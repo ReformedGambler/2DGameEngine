@@ -11,6 +11,7 @@ class Game {
 private:
 	Microsoft::WRL::ComPtr<ID2D1SolidColorBrush> redBrush{ nullptr };
 	
+	bool render{ false };
 	bool debugRender{ true };
 
 	Vector2 playerSpawnPosition{ 615.0f, 600.0f };

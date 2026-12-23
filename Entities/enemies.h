@@ -11,7 +11,6 @@
 class Enemies {
 private:
 	ID2D1SolidColorBrush* brush{ nullptr };
-	//Microsoft::WRL::ComPtr<ID2D1SolidColorBrush> redBrush{ nullptr };
 	//AttackController attackController;
 
 	Vector2 position{};
@@ -26,15 +25,15 @@ public:
 		Vector2 HitboxSize,
 		float MaxSpeed,
 		float Health,
-		float Damage) {
+		float Damage,
+		ID2D1SolidColorBrush* b) {
 		position	= Position;
 		hitboxSize	= HitboxSize;
 		maxSpeed	= MaxSpeed;
 		health		= Health;
 		damage		= Damage;
+		brush		= b;
 	}
-
-	
 
 	/*void SetAttackControllerConfig(
 		AttackManagementSystem* attackSystem,
@@ -46,8 +45,6 @@ public:
 			p
 		);
 	}*/
-
-	void SetBrush(ID2D1SolidColorBrush* b)	{ brush = b; }
 
 	Vector2 GetPosition()	const			{ return position; }
 	Vector2 GetHitboxSize() const			{ return hitboxSize; }

@@ -22,7 +22,8 @@ void EnemyAttackController::Update(float deltaTime) {
 				attackSystem->AddAttack(
 					std::make_unique<RightBarrage>(),
 					owner,
-					player
+					player,
+					brush
 				);
 			},
 			1
@@ -36,7 +37,8 @@ void EnemyAttackController::Update(float deltaTime) {
 				attackSystem->AddAttack(
 					std::make_unique<RightBarrage>(),
 					owner,
-					player
+					player,
+					brush
 				);
 			},
 			2

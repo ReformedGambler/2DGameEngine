@@ -18,11 +18,13 @@ public:
 	void AddAttack(
 		std::unique_ptr<UniqueAttack> attacks,
 		Enemy* owner,
-		Player* player
+		Player* player,
+		ID2D1SolidColorBrush* b
 	);
 	void RemoveAttack();
 	void Update(float deltaTime);
 	void Render();
+
 	void DebugRender();
 };
 

@@ -7,6 +7,7 @@
 class RightBarrage : public UniqueAttack {
 public:
 	void Update(float deltaTime) override;
+	void Render() override;
 };
 
 #endif

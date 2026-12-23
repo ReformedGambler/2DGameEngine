@@ -9,13 +9,14 @@ void RightBarrage::Update(float deltaTime) {
 		DelayedExecute(
 			0.0f,
 			[this]() {
-				BP::SpawnOne(
+				BP::SpawnOnEnemy(
 					bullets,
 					owner->GetPosition(),
 					owner->GetHitboxSize(),
 					Vector2(5.0f, 5.0f),
 					spawnPosition,
-					100.0f
+					100.0f,
+					brush
 				);
 			},
 			1
@@ -26,13 +27,14 @@ void RightBarrage::Update(float deltaTime) {
 		DelayedExecute(
 			1.0f,
 			[this]() {
-				BP::SpawnOne(
+				BP::SpawnOnEnemy(
 					bullets,
 					owner->GetPosition(),
 					owner->GetHitboxSize(),
 					Vector2(5.0f, 5.0f),
 					Vector2(0.0f, -10.0f),
-					120.0f
+					120.0f,
+					brush
 				);
 			},
 			2
@@ -43,13 +45,14 @@ void RightBarrage::Update(float deltaTime) {
 		DelayedExecute(
 			1.0f,
 			[this]() {
-				BP::SpawnOne(
+				BP::SpawnOnEnemy(
 					bullets,
 					owner->GetPosition(),
 					owner->GetHitboxSize(),
 					Vector2(5.0f, 5.0f),
 					Vector2(0.0f, -50.0f),
-					100.0f
+					100.0f,
+					brush
 				);
 			},
 			3
@@ -60,13 +63,14 @@ void RightBarrage::Update(float deltaTime) {
 		DelayedExecute(
 			1.0f,
 			[this]() {
-				BP::SpawnOne(
+				BP::SpawnOnEnemy(
 					bullets,
 					owner->GetPosition(),
 					owner->GetHitboxSize(),
 					Vector2(5.0f, 5.0f),
 					Vector2(0.0f, -25.0f),
-					120.0f
+					120.0f,
+					brush
 				);
 			},
 			4
@@ -77,13 +81,14 @@ void RightBarrage::Update(float deltaTime) {
 		DelayedExecute(
 			1.0f,
 			[this]() {
-				BP::SpawnOne(
+				BP::SpawnOnEnemy(
 					bullets,
 					owner->GetPosition(),
 					owner->GetHitboxSize(),
 					Vector2(5.0f, 5.0f),
 					Vector2(0.0f, 25.0f),
-					110.0f
+					110.0f,
+					brush
 				);
 			},
 			5
@@ -101,4 +106,8 @@ void RightBarrage::Update(float deltaTime) {
 		Vector2(1.0f, 0.0f),
 		player
 	);
+}
+
+void RightBarrage::Render() {
+
 }

@@ -3,9 +3,13 @@
 void AttackManagementSystem::AddAttack(
 	std::unique_ptr<UniqueAttack> attack,
 	Enemy* owner,
-	Player* player) {
-	attack->SetOwner(owner);
-	attack->SetPlayer(player);
+	Player* player,
+	ID2D1SolidColorBrush* b) {
+	attack->Init(
+		owner,
+		player,
+		b
+	);
 	attacks.push_back(std::move(attack));
 }
 

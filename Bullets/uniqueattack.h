@@ -12,6 +12,7 @@ class Player;
 
 class UniqueAttack {
 protected:
+	ID2D1SolidColorBrush* brush{ nullptr };
 	std::vector<Bullet> bullets;
 	Enemy* owner{ nullptr };
 	Player* player{ nullptr };
@@ -19,11 +20,13 @@ protected:
 	bool isFinished{ false };
 
 public:
-	void SetOwner(Enemy* o) {
+	void Init(
+		Enemy* o,
+		Player* p,
+		ID2D1SolidColorBrush* b) {
 		owner = o;
-	}
-	void SetPlayer(Player* p) {
 		player = p;
+		brush = b;
 	}
 
 	Vector2 spawnPosition{ 0.0f, 0.0f };	// Spawnpoint of each bullet (default is centred)
@@ -39,9 +42,11 @@ public:
 	virtual bool IsDone() const {
 		return isFinished && bullets.empty();
 	};
+
 	virtual void Update(float deltaTime);
 	virtual void Render();
-	virtual void DebugRender();
+
+	void DebugRender();
 
 	virtual ~UniqueAttack() = default;
 };

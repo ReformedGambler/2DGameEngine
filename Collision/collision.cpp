@@ -9,14 +9,14 @@ namespace Collision {
 		Bullet& bullet) {
 		float overlapX{
 			std::fmin(player->position.x + player->hitboxSize.x,
-						bullet.position.x + bullet.hitboxSize.x) -
-			std::fmax(player->position.x, bullet.position.x)
+						bullet.GetPosition().x + bullet.GetHitboxSize().x) -
+			std::fmax(player->position.x, bullet.GetPosition().x)
 		};
 
 		float overlapY{
 			std::fmin(player->position.y + player->hitboxSize.y,
-						bullet.position.y + bullet.hitboxSize.y) -
-			std::fmax(player->position.y, bullet.position.y)
+						bullet.GetPosition().y + bullet.GetHitboxSize().y) -
+			std::fmax(player->position.y, bullet.GetPosition().y)
 		};
 
 		if (overlapX > 0 && overlapY > 0) {

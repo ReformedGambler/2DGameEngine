@@ -9,8 +9,8 @@ namespace Straight {
 		float deltaTime,
 		Vector2 direction) {
 		for (auto& bullet : bullets) {
-			bullet.position.x += direction.x * bullet.maxSpeed * deltaTime;
-			bullet.position.y += direction.y * bullet.maxSpeed * deltaTime;
+			bullet.GetPosition().x += direction.x * bullet.GetMaxSpeed() * deltaTime;
+			bullet.GetPosition().y += direction.y * bullet.GetMaxSpeed() * deltaTime;
 		}
 		BP::EraseOffscreen(
 			bullets,
@@ -24,9 +24,9 @@ namespace Straight {
 		float deltaTime,
 		Vector2 direction) {
 		for (auto& bullet : bullets) {
-			bullet.position.x += direction.x * bullet.maxSpeed * deltaTime;
-			bullet.position.y += direction.y * bullet.maxSpeed * deltaTime;
-			bullet.lifetime += deltaTime;
+			bullet.GetPosition().x += direction.x * bullet.GetMaxSpeed() * deltaTime;
+			bullet.GetPosition().y += direction.y * bullet.GetMaxSpeed() * deltaTime;
+			bullet.GetLifetime() += deltaTime;
 		}
 		BP::EraseLifetime(
 			bullets,
@@ -43,8 +43,8 @@ namespace Straight {
 		Vector2 direction,
 		Player* player) {
 		for (auto& bullet : bullets) {
-			bullet.position.x += direction.x * bullet.maxSpeed * deltaTime;
-			bullet.position.y += direction.y * bullet.maxSpeed * deltaTime;
+			bullet.GetPosition().x += direction.x * bullet.GetMaxSpeed() * deltaTime;
+			bullet.GetPosition().y += direction.y * bullet.GetMaxSpeed() * deltaTime;
 		}
 		BP::EraseOffscreen_PlayerHit(
 			bullets,
@@ -60,9 +60,9 @@ namespace Straight {
 		Vector2 direction,
 		Player* player) {
 		for (auto& bullet : bullets) {
-			bullet.position.x += direction.x * bullet.maxSpeed * deltaTime;
-			bullet.position.y += direction.y * bullet.maxSpeed * deltaTime;
-			bullet.lifetime += deltaTime;
+			bullet.GetPosition().x += direction.x * bullet.GetMaxSpeed() * deltaTime;
+			bullet.GetPosition().y += direction.y * bullet.GetMaxSpeed() * deltaTime;
+			bullet.GetLifetime() += deltaTime;
 		}
 		BP::EraseLifetime_PlayerHit(
 			bullets,

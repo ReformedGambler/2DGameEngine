@@ -25,9 +25,9 @@ void Game::InitEnemy() {
 		enemyHitboxSize,
 		enemyMaxSpeed,
 		enemyHealth,
-		enemyDamage
+		enemyDamage,
+		redBrush.Get()
 	);
-	enemy->SetBrush(redBrush.Get());
 }
 
 void Game::InitAttackSystem() {
@@ -36,11 +36,15 @@ void Game::InitAttackSystem() {
 		enemy->SetAttackControllerConfig(
 			attackSystem.get(),
 			enemy.get(),
-			player.get()
+			player.get(),
+			redBrush.Get()
 		);
 	}
 }
 
+// ------------------------------------- Main Functions -------------------------------------
+
+// Init
 void Game::Init() {
 	InitRedBrush();
 	InitTimer();
@@ -49,6 +53,7 @@ void Game::Init() {
 	InitAttackSystem();
 }
 
+// Update
 void Game::Update() {
 	UpdateTimer();
 
@@ -57,13 +62,19 @@ void Game::Update() {
 	if (attackSystem != nullptr) attackSystem->Update(deltaTime);
 }
 
+// Render
 void Game::Render() {
 	renderTarget->BeginDraw();
 
 	ScalingFactor();
 	WhiteBackground();
 
-	// Debug Rendering
+	if (render) {
+		if (player != nullptr) player->Render();
+		if (enemy != nullptr) enemy->Render();
+		if (attackSystem != nullptr) attackSystem->Render();
+	}
+
 	if (debugRender) {
 		if (player != nullptr) player->DebugRender();
 		if (enemy != nullptr) enemy->DebugRender();

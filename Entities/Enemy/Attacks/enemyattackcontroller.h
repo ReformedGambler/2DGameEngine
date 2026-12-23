@@ -7,6 +7,7 @@
 
 class EnemyAttackController {
 private:
+	ID2D1SolidColorBrush* brush{ nullptr };
 	AttackManagementSystem* attackSystem{ nullptr };
 	Enemy* owner{ nullptr };
 	Player* player{ nullptr };
@@ -18,10 +19,12 @@ public:
 	void SetAttackControllerConfig(
 		AttackManagementSystem* system,
 		Enemy* o,
-		Player* p) {
+		Player* p,
+		ID2D1SolidColorBrush* b) {
 		attackSystem = system;
 		owner = o;
 		player = p;
+		brush = b;
 	}
 
 	void DelayedExecute(

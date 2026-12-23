@@ -61,70 +61,39 @@ main									# Main entry point into the game loop
 
 To-do:
 (high-priority)
-* Make all bullets use the same brush for rendering its own hitboxes
-* Add functionality of rendering sprites
-* Add functionality of rendering animations
-
-(medium-priority)
 * Re-design entity class system for Player
 * Make DebugRender() function reusable
 * Make EnemyAttackController inherit from AttackController
 * Make Game object automatically update multiple enemies
 * Make Game object set pointers for entities during runtime
 
+(medium-priority)
+* Add functionality of rendering sprites
+* Add functionality of rendering animations
+
 (low-priority)
-* Add Enemy destructor
 * Add Player destructor
 * Work on making spiral bullet-pattern to work
 * Create a config struct for bullet-patterns
 
 # Normal updates
-1. Removed redundant headers in attackmanagementsystem.h
-2. Created the Enemies class for each Enemy variation to inherit from (default initialisation)
-3. Enemies class stores "ID2D1SolidColorBrush* brush{};" a raw pointer to store the global brush for usage
-4. Enemies class has "DebugRender()" which renders each enemy variation's rectangular hitbox
+1. Re-organised Bullet class to use default initialisation rather than constructor for code consistency and readability
+2. Made all bullets use the same brush for rendering its own hitboxes
+3. Each function leading up to the AddAttack() of each bullet needs to pass the raw pointer of brush
+4. Stress-tested spawning RightBarrage at intervals of 0.001s and found white gaps
+5. Used FillRectangle() instead of DrawRectangle() because of the rectangle outlines
 
 # Problem updates
 I used Claude to scan through my repo for bugs and improving my understanding of C++.
 
-1. Virtual destructor
+1. ...
 ```
-Problem: Previous git push understanding of virtual destructor was wrong.
-
-Example:
-#ifndef GAMEENGINE_RIGHTBARRAGE_H
-#define GAMEENGINE_RIGHTBARRAGE_H
-
-#include "Bullets/straight.h"
-#include "Bullets/uniqueattack.h"
-
-class RightBarrage : public UniqueAttack {
-public:
-	float extra{};
-	void Update(float deltaTime) override;
-};
-
-#endif
-
-Explanation: 
-1.
-"float extra{};" does not leave any taken up memory because it is not dynamically
-allocated so when the object is properly deleted, "extra" is deleted along with the object.
-
-2.
-It promises nothing because it is undefined behaviour which means that you are breaking a C++ rule
-that the compuler isn't required to catch.
-
-3.
-If the base destructor isn't virtual and I had a dynamically allocated member like
-std::unique_ptr<~> ~; added to RightBarrage (the derived class), it wouldn't destroy its members
-so it would leave std::unique_ptr<~> ~; still stored in memory.
+Problem: ...
+Example: ...
+Explanation: ...
+Solution: ...
+Outcome: ...
 ```
 
 # Extra (for portfolio)
-Why did I choose to create Enemies base class?
-To prepare for creating the AttackController class and for a centralised spot for all enemies to
-Update() and Render() so that I can easily add more of enemy variations.
-
-Why default initialisation?
-To keep things simpler and use getters. Also keeps code consistent.
+...
