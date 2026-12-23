@@ -30,6 +30,8 @@ add_executable(GameEngine2D WIN32
 	Entities/Player/playermovement.cpp
 	Entities/Player/playermovement.h
 
+	Entities/enemies.cpp
+	Entities/enemies.h
 	Entities/Enemy/enemy.cpp
 	Entities/Enemy/enemy.h
 	Entities/Enemy/Attacks/enemyattackcontroller.cpp

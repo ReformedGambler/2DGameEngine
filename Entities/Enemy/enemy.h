@@ -1,26 +1,14 @@
 #ifndef GAMEENGINE_ENEMY_H
 #define GAMEENGINE_ENEMY_H
 
-#include <vector>
-#include <cmath>
-
-#include "Entities/entity.h"
+#include "Entities/enemies.h"
 #include "Entities/Enemy/Attacks/enemyattackcontroller.h"
 
-class Enemy : public Entity {
+class Enemy : public Enemies {
 private:
-	ID2D1SolidColorBrush* brush{};
 	EnemyAttackController attackController;
 
 public:
-	Enemy(
-		Vector2 position,
-		Vector2 hitboxSize,
-		float maxSpeed,
-		float health,
-		float damage
-	);
-
 	void SetAttackControllerConfig(
 		AttackManagementSystem* attackSystem,
 		Enemy* o,
@@ -32,12 +20,8 @@ public:
 		);
 	}
 
-	Vector2 GetPosition();
-	Vector2 GetHitboxSize();
-
-	void Update(float deltaTime);
-	void Render();
-	void DebugRender();
+	void Update(float deltaTime) override;
+	void Render() override;
 };
 
 #endif

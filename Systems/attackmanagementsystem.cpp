@@ -24,7 +24,9 @@ void AttackManagementSystem::Update(float deltaTime) {
 	for (auto& attack : attacks) {
 		attack->Update(deltaTime);
 	}
-	RemoveAttack();	// Automatically remove finished and empty attacks
+
+	// Automatically remove finished and empty attacks
+	RemoveAttack();
 }
 
 void AttackManagementSystem::Render() {

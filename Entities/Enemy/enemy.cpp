@@ -1,24 +1,5 @@
 #include "Entities/Enemy/enemy.h"
 
-Enemy::Enemy(
-	Vector2 position,
-	Vector2 hitboxSize,
-	float maxSpeed,
-	float health,
-	float damage)
-	:
-	Entity(position,
-		hitboxSize,
-		maxSpeed,
-		health,
-		damage) {
-	// Initialize brush to solid red brush
-	renderTarget->CreateSolidColorBrush(
-		D2D1::ColorF(D2D1::ColorF::Red),
-		&brush
-	);
-}
-
 /*
 void Enemy::TestAttackSpiral(float deltaTime) {
 	spiral.Continuous(
@@ -37,33 +18,8 @@ void Enemy::TestAttackSpiral(float deltaTime) {
 }
 */
 
-Vector2 Enemy::GetPosition() {
-	return Vector2(position.x, position.y);
-}
-
-Vector2 Enemy::GetHitboxSize() {
-	return Vector2(hitboxSize.x, hitboxSize.y);
-}
-
 void Enemy::Update(float deltaTime) {
 	attackController.Update(deltaTime);
 }
 
 void Enemy::Render() {}
-
-void Enemy::DebugRender() {
-	// Fill rectangle configurations
-	D2D1_RECT_F rect = D2D1::RectF(
-		position.x,
-		position.y,
-		position.x + hitboxSize.x,
-		position.y + hitboxSize.y
-	);
-
-	// Draw rectangle
-	renderTarget->DrawRectangle(
-		rect,
-		brush,
-		1.0f
-	);
-}

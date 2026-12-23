@@ -31,12 +31,13 @@ main									# Main entry point into the game loop
 |	|	├── player						# Player class object
 |	|	└── playermovement				# Player movement input and physics
 |	|
-|	└── entity							# Base shared class for character objects to inherit 
+|	├── enemies							# Based shared class for each enemy variation
+|	└── entity							# Base shared class for character objects to inherit (will be removed soon)
 |
 ├──	Bullets/
 |	├── bullet							# Defines bullet properties
-|	└── straight						# Straight bullet-pattern-specific reusable functions
-|	└── spiral							# Spiral bullet-pattern-specific functionality
+|	├── straight						# Straight bullet-pattern-specific reusable functions
+|	├── spiral							# Spiral bullet-pattern-specific functionality
 |	└── uniqueattack					# Base class for unique-attack specific functionality (control bullets)			
 |
 ├── Physics/
@@ -50,8 +51,8 @@ main									# Main entry point into the game loop
 |
 ├── Core/
 |	├── renderer						# Rendering functions (provides functions for rendering)
-|	└── update							# Update functions (provides functions for initializing and updating deltaTime)
-|	└── window							# Boilerplate for window application
+|	├── update							# Update functions (provides functions for initializing and updating deltaTime)
+|	├── window							# Boilerplate for window application
 |	└── game							# Handles initialization, updating, and rendering of all objects
 |
 ├── Utilities/
@@ -65,8 +66,8 @@ To-do:
 * Add functionality of rendering animations
 
 (medium-priority)
+* Re-design entity class system for Player
 * Make DebugRender() function reusable
-* Make base Enemies class for Enemy to form an is-an relationship
 * Make EnemyAttackController inherit from AttackController
 * Make Game object automatically update multiple enemies
 * Make Game object set pointers for entities during runtime
@@ -78,33 +79,52 @@ To-do:
 * Create a config struct for bullet-patterns
 
 # Normal updates
-1. Added a virtual destructor to uniqueattack so that members get released
-2. Added a piece of code in CMakeLists.txt to check for warnings
+1. Removed redundant headers in attackmanagementsystem.h
+2. Created the Enemies class for each Enemy variation to inherit from (default initialisation)
+3. Enemies class stores "ID2D1SolidColorBrush* brush{};" a raw pointer to store the global brush for usage
+4. Enemies class has "DebugRender()" which renders each enemy variation's rectangular hitbox
 
 # Problem updates
-I used Claude to scan through my repo for bugs.
+I used Claude to scan through my repo for bugs and improving my understanding of C++.
 
-1. Memory leak which could cause undefined behaviour
-Problem: It only runs ~UniqueAttack and not ~RightBarrage. Hence, the extra variable is left hanging.
+1. Virtual destructor
+```
+Problem: Previous git push understanding of virtual destructor was wrong.
 
 Example:
+#ifndef GAMEENGINE_RIGHTBARRAGE_H
+#define GAMEENGINE_RIGHTBARRAGE_H
+
+#include "Bullets/straight.h"
+#include "Bullets/uniqueattack.h"
+
 class RightBarrage : public UniqueAttack {
 public:
-	float extra{}; <- This is the hanging variable
+	float extra{};
 	void Update(float deltaTime) override;
 };
-C:\Users\nolon\source\repos\2DGameEngine\Bullets\uniqueattack.h(47): warning C4265: 'UniqueAttack': class has virtual functions, but its non-trivial destructor is not virtual; instances of this class may not be destructed correctly
-C:\Users\nolon\source\repos\2DGameEngine\Entities\Enemy\Attacks\rightbarrage.h(11): warning C4265: 'RightBarrage': class has virtual functions, but its non-trivial destructor is not virtual; instances of this class may not be destructed correctly
 
-Solution: When creating base class objects, always add a virtual destructor.
+#endif
 
-Outcome: ~RightBarrage is ran first the ~UniqueAttack is ran. So, the members get released properly.
+Explanation: 
+1.
+"float extra{};" does not leave any taken up memory because it is not dynamically
+allocated so when the object is properly deleted, "extra" is deleted along with the object.
+
+2.
+It promises nothing because it is undefined behaviour which means that you are breaking a C++ rule
+that the compuler isn't required to catch.
+
+3.
+If the base destructor isn't virtual and I had a dynamically allocated member like
+std::unique_ptr<~> ~; added to RightBarrage (the derived class), it wouldn't destroy its members
+so it would leave std::unique_ptr<~> ~; still stored in memory.
+```
 
 # Extra (for portfolio)
-I initially wanted to make uniqueattack.h to store a raw pointer of Enemies class which will be the
-base class that each Enemy variation derives from. However, I also want each Enemy variation to have
-its own attacks. Therefore, I made RightBarrage specifically for Enemy.
+Why did I choose to create Enemies base class?
+To prepare for creating the AttackController class and for a centralised spot for all enemies to
+Update() and Render() so that I can easily add more of enemy variations.
 
-I learnt from this memory leak which could cause undefined behaviour problem to always write down all
-the memory allocations to make sure that nothing is leaking. I also learnt that it is best practice to
-always add a virtual destructor for base class objects.
+Why default initialisation?
+To keep things simpler and use getters. Also keeps code consistent.

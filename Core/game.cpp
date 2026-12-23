@@ -1,5 +1,13 @@
 #include "Core/game.h"
 
+void Game::InitRedBrush() {
+	// Initialize brush to solid red brush
+	renderTarget->CreateSolidColorBrush(
+		D2D1::ColorF(D2D1::ColorF::Red),
+		redBrush.GetAddressOf()
+	);
+}
+
 void Game::InitPlayer() {
 	player = std::make_unique<Player>(
 		playerSpawnPosition,
@@ -11,13 +19,15 @@ void Game::InitPlayer() {
 }
 
 void Game::InitEnemy() {
-	enemy = std::make_unique<Enemy>(
+	enemy = std::make_unique<Enemy>();
+	enemy->Init(
 		enemySpawnPosition,
 		enemyHitboxSize,
 		enemyMaxSpeed,
 		enemyHealth,
 		enemyDamage
 	);
+	enemy->SetBrush(redBrush.Get());
 }
 
 void Game::InitAttackSystem() {
@@ -32,6 +42,7 @@ void Game::InitAttackSystem() {
 }
 
 void Game::Init() {
+	InitRedBrush();
 	InitTimer();
 	InitPlayer();
 	InitEnemy();

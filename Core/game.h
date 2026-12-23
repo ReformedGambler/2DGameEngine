@@ -9,6 +9,10 @@
 
 class Game {
 private:
+	Microsoft::WRL::ComPtr<ID2D1SolidColorBrush> redBrush{ nullptr };
+	
+	bool debugRender{ true };
+
 	Vector2 playerSpawnPosition{ 615.0f, 600.0f };
 	Vector2 playerHitboxSize{ 20, 40 };
 	float playerMaxSpeed{ 175.0f };
@@ -21,15 +25,13 @@ private:
 	float enemyHealth{ 100.0f };
 	float enemyDamage{ 1.0f };
 
-	std::unique_ptr<Enemy> enemy;
+	std::unique_ptr<Enemy> enemy; // Make this a list
 	std::unique_ptr<Player> player;
 	std::unique_ptr<AttackManagementSystem> attackSystem;
 
-	/*Learnt
-	std::unique_ptr<> holds and owns a single object at a time
-	std::vector<unique_ptr<>> holds and owns multiple objects at a time*/
-
 public:
+	void InitRedBrush();
+
 	void InitPlayer();
 	void InitEnemy();
 	void InitAttackSystem();

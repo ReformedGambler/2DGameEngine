@@ -38,7 +38,7 @@ void Bullet::DebugRender() {
     // Draw rectangle
     renderTarget->DrawRectangle(
         rect,
-        brush.Get(),                        // Gets the address of the pointer
+        brush.Get(),
         1.0f
     );
 }

@@ -7,8 +7,6 @@
 #include <string>
 #include <Windows.h>
 
-#include "Utilities/bp_utilities.h"
-#include "Bullets/uniqueattack.h"
 #include "Entities/Enemy/Attacks/rightbarrage.h"
 
 class AttackManagementSystem {
