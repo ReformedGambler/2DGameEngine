@@ -2,7 +2,7 @@
 
 void AttackManagementSystem::AddAttack(
 	std::unique_ptr<UniqueAttack> attack,
-	Enemy* owner,
+	Enemies* owner,
 	Player* player,
 	ID2D1SolidColorBrush* b) {
 	attack->Init(

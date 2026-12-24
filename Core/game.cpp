@@ -26,7 +26,8 @@ void Game::InitEnemy() {
 		enemyMaxSpeed,
 		enemyHealth,
 		enemyDamage,
-		redBrush.Get()
+		redBrush.Get(),
+		std::make_unique<EnemyAttackController>()
 	);
 }
 

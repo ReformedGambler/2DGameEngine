@@ -31,8 +31,9 @@ main									# Main entry point into the game loop
 |	|	├── player						# Player class object
 |	|	└── playermovement				# Player movement input and physics
 |	|
-|	├── enemies							# Based shared class for each enemy variation
-|	└── entity							# Base shared class for character objects to inherit (will be removed soon)
+|	├── enemies							# Base shared class for enemy variations
+|	├── entity							# Base shared class for character objects to inherit (will be removed after player class is completed)
+|	└── attackcontroller				# Base shared class for attack controller variations
 |
 ├──	Bullets/
 |	├── bullet							# Defines bullet properties
@@ -61,11 +62,10 @@ main									# Main entry point into the game loop
 
 To-do:
 (high-priority)
-* Re-design entity class system for Player
-* Make DebugRender() function reusable
-* Make EnemyAttackController inherit from AttackController
 * Make Game object automatically update multiple enemies
 * Make Game object set pointers for entities during runtime
+* Re-design entity class system for Player
+* Make DebugRender() function reusable
 
 (medium-priority)
 * Add functionality of rendering sprites
@@ -77,11 +77,8 @@ To-do:
 * Create a config struct for bullet-patterns
 
 # Normal updates
-1. Re-organised Bullet class to use default initialisation rather than constructor for code consistency and readability
-2. Made all bullets use the same brush for rendering its own hitboxes
-3. Each function leading up to the AddAttack() of each bullet needs to pass the raw pointer of brush
-4. Stress-tested spawning RightBarrage at intervals of 0.001s and found white gaps
-5. Used FillRectangle() instead of DrawRectangle() because of the rectangle outlines
+1. Made EnemyAttackController inherit from AttackController
+2. Made it so Enemy variations can choose which AttackController to initialise with during initialisation in Game
 
 # Problem updates
 I used Claude to scan through my repo for bugs and improving my understanding of C++.

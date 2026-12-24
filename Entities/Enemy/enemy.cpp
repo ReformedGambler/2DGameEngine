@@ -19,7 +19,7 @@ void Enemy::TestAttackSpiral(float deltaTime) {
 */
 
 void Enemy::Update(float deltaTime) {
-	attackController.Update(deltaTime);
+	UpdateAttackController(deltaTime);
 }
 
 void Enemy::Render() {}

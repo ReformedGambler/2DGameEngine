@@ -7,21 +7,21 @@
 #include "Vector/vector2.h"
 #include "Bullets/bullet.h"
 
-class Enemy;
+class Enemies;
 class Player;
 
 class UniqueAttack {
 protected:
 	ID2D1SolidColorBrush* brush{ nullptr };
 	std::vector<Bullet> bullets;
-	Enemy* owner{ nullptr };
+	Enemies* owner{ nullptr };
 	Player* player{ nullptr };
 	float currentDelay{};
 	bool isFinished{ false };
 
 public:
 	void Init(
-		Enemy* o,
+		Enemies* o,
 		Player* p,
 		ID2D1SolidColorBrush* b) {
 		owner = o;

@@ -9,6 +9,8 @@
 
 #include "Entities/Enemy/Attacks/rightbarrage.h"
 
+class Enemies;
+
 class AttackManagementSystem {
 private:
 	std::vector<std::unique_ptr<UniqueAttack>> attacks;
@@ -17,7 +19,7 @@ public:
 	// Use this in AttackController class object
 	void AddAttack(
 		std::unique_ptr<UniqueAttack> attacks,
-		Enemy* owner,
+		Enemies* owner,
 		Player* player,
 		ID2D1SolidColorBrush* b
 	);

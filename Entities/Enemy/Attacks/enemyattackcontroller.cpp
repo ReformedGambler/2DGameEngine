@@ -1,16 +1,5 @@
 #include "Entities/Enemy/Attacks/enemyattackcontroller.h"
 
-void EnemyAttackController::DelayedExecute(
-	float requiredDelay,
-	std::function<void()> action,
-	int nextPhase) {
-	if (currentDelay >= requiredDelay) {
-		action();
-		phaseProgress = nextPhase;
-		currentDelay = 0.0f;
-	}
-}
-
 void EnemyAttackController::Update(float deltaTime) {
 	currentDelay += deltaTime;
 

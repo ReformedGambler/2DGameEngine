@@ -4,14 +4,12 @@
 #include <wrl/client.h>
 #include "Core/renderer.h"
 #include "Vector/vector2.h"
-//#include "Bullets/attackcontroller.h" (for preperation)
-
-//class AttackController attackController;
+#include "Entities/attackcontroller.h"
 
 class Enemies {
 private:
 	ID2D1SolidColorBrush* brush{ nullptr };
-	//AttackController attackController;
+	std::unique_ptr<AttackController> attackController;
 
 	Vector2 position{};
 	Vector2 hitboxSize{};
@@ -26,25 +24,22 @@ public:
 		float MaxSpeed,
 		float Health,
 		float Damage,
-		ID2D1SolidColorBrush* b) {
-		position	= Position;
-		hitboxSize	= HitboxSize;
-		maxSpeed	= MaxSpeed;
-		health		= Health;
-		damage		= Damage;
-		brush		= b;
-	}
+		ID2D1SolidColorBrush* b,
+		std::unique_ptr<AttackController> attackCtr
+	);
 
-	/*void SetAttackControllerConfig(
+	void SetAttackControllerConfig(
 		AttackManagementSystem* attackSystem,
-		Enemy* o,
-		Player* p) {
-		attackController.SetAttackControllerConfig(
+		Enemies* o,
+		Player* p,
+		ID2D1SolidColorBrush* b) {
+		attackController->SetAttackControllerConfig(
 			attackSystem,
 			o,
-			p
+			p,
+			b
 		);
-	}*/
+	}
 
 	Vector2 GetPosition()	const			{ return position; }
 	Vector2 GetHitboxSize() const			{ return hitboxSize; }
@@ -54,6 +49,8 @@ public:
 
 	void TakeDamage(float damageTaken);
 	void Heal(float healAmount);
+
+	void UpdateAttackController(float deltaTime);
 
 	virtual void Update(float deltaTime);
 	virtual void Render();

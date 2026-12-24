@@ -5,7 +5,10 @@
 #include "Core/renderer.h"
 
 #include "Entities/Enemy/enemy.h"
+#include "Entities/Enemy/Attacks/enemyattackcontroller.h"
+
 #include "Entities/Player/player.h"
+
 
 class Game {
 private:

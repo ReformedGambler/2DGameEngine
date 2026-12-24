@@ -4,36 +4,11 @@
 #include <functional>
 
 #include "Systems/attackmanagementsystem.h"
+#include "Entities/attackcontroller.h"
 
-class EnemyAttackController {
-private:
-	ID2D1SolidColorBrush* brush{ nullptr };
-	AttackManagementSystem* attackSystem{ nullptr };
-	Enemy* owner{ nullptr };
-	Player* player{ nullptr };
-
-	int phaseProgress{};
-	float currentDelay{};
-
+class EnemyAttackController : public AttackController {
 public:
-	void SetAttackControllerConfig(
-		AttackManagementSystem* system,
-		Enemy* o,
-		Player* p,
-		ID2D1SolidColorBrush* b) {
-		attackSystem = system;
-		owner = o;
-		player = p;
-		brush = b;
-	}
-
-	void DelayedExecute(
-		float requiredDelay,
-		std::function<void()> function,
-		int nextPhase
-	);
-	
-	void Update(float deltaTime);
+	void Update(float deltaTime) override;
 };
 
 #endif
