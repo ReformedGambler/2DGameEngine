@@ -29,7 +29,7 @@ private:
 	float enemyHealth{ 100.0f };
 	float enemyDamage{ 1.0f };
 
-	std::unique_ptr<Enemy> enemy; // Make this a list
+	std::vector<std::unique_ptr<Enemies>> enemies;
 	std::unique_ptr<Player> player;
 	std::unique_ptr<AttackManagementSystem> attackSystem;
 
@@ -38,6 +38,7 @@ public:
 
 	void InitPlayer();
 	void InitEnemy();
+	void InitTemporaryEnemy();
 	void InitAttackSystem();
 	void Init();
 	

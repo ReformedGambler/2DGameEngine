@@ -19,7 +19,7 @@ void Game::InitPlayer() {
 }
 
 void Game::InitEnemy() {
-	enemy = std::make_unique<Enemy>();
+	std::unique_ptr<Enemy> enemy = std::make_unique<Enemy>();
 	enemy->Init(
 		enemySpawnPosition,
 		enemyHitboxSize,
@@ -29,17 +29,37 @@ void Game::InitEnemy() {
 		redBrush.Get(),
 		std::make_unique<EnemyAttackController>()
 	);
+	enemies.push_back(std::move(enemy));
+}
+
+// Temporary
+void Game::InitTemporaryEnemy() {
+	std::unique_ptr<Enemy> enemy = std::make_unique<Enemy>();
+	enemy->Init(
+		Vector2(enemySpawnPosition.x, enemySpawnPosition.y + 100.0f),
+		enemyHitboxSize,
+		enemyMaxSpeed,
+		enemyHealth,
+		enemyDamage,
+		redBrush.Get(),
+		std::make_unique<EnemyAttackController>()
+	);
+	enemies.push_back(std::move(enemy));
 }
 
 void Game::InitAttackSystem() {
 	attackSystem = std::make_unique<AttackManagementSystem>();
-	if (enemy && player && attackSystem) {
-		enemy->SetAttackControllerConfig(
-			attackSystem.get(),
-			enemy.get(),
-			player.get(),
-			redBrush.Get()
-		);
+	if (player && attackSystem) {
+		for (auto& enemy : enemies) {
+			if (enemy) {
+				enemy->SetAttackControllerConfig(
+					attackSystem.get(),
+					enemy.get(),
+					player.get(),
+					redBrush.Get()
+				);
+			}
+		}
 	}
 }
 
@@ -51,6 +71,7 @@ void Game::Init() {
 	InitTimer();
 	InitPlayer();
 	InitEnemy();
+	InitTemporaryEnemy();
 	InitAttackSystem();
 }
 
@@ -59,7 +80,11 @@ void Game::Update() {
 	UpdateTimer();
 
 	if (player != nullptr) player->Update(deltaTime);
-	if (enemy != nullptr) enemy->Update(deltaTime);
+	for (auto& enemy : enemies) {
+		if (enemy) {
+			enemy->Update(deltaTime);
+		}
+	}
 	if (attackSystem != nullptr) attackSystem->Update(deltaTime);
 }
 
@@ -72,13 +97,21 @@ void Game::Render() {
 
 	if (render) {
 		if (player != nullptr) player->Render();
-		if (enemy != nullptr) enemy->Render();
+		for (auto& enemy : enemies) {
+			if (enemy) {
+				enemy->Render();
+			}
+		}
 		if (attackSystem != nullptr) attackSystem->Render();
 	}
 
 	if (debugRender) {
 		if (player != nullptr) player->DebugRender();
-		if (enemy != nullptr) enemy->DebugRender();
+		for (auto& enemy : enemies) {
+			if (enemy) {
+				enemy->DebugRender();
+			}
+		}
 		if (attackSystem != nullptr) attackSystem->DebugRender();
 	}
 

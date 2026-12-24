@@ -41,11 +41,11 @@ public:
 		);
 	}
 
-	Vector2 GetPosition()	const			{ return position; }
-	Vector2 GetHitboxSize() const			{ return hitboxSize; }
-	float GetMaxSpeed()		const			{ return maxSpeed; }
-	float GetHealth()		const			{ return health; }
-	float GetDamage()		const			{ return damage; }
+	Vector2 GetPosition()	const { return position; }
+	Vector2 GetHitboxSize() const { return hitboxSize; }
+	float GetMaxSpeed()		const { return maxSpeed; }
+	float GetHealth()		const { return health; }
+	float GetDamage()		const { return damage; }
 
 	void TakeDamage(float damageTaken);
 	void Heal(float healAmount);

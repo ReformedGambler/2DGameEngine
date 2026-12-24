@@ -77,8 +77,7 @@ To-do:
 * Create a config struct for bullet-patterns
 
 # Normal updates
-1. Made EnemyAttackController inherit from AttackController
-2. Made it so Enemy variations can choose which AttackController to initialise with during initialisation in Game
+1. Made Game object automatically update multiple enemies (tested it by spawning a temporary enemy below the main one)
 
 # Problem updates
 I used Claude to scan through my repo for bugs and improving my understanding of C++.
