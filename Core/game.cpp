@@ -18,31 +18,28 @@ void Game::InitPlayer() {
 	);
 }
 
-void Game::InitEnemy() {
-	std::unique_ptr<Enemy> enemy = std::make_unique<Enemy>();
+void Game::SpawnEnemy(
+	Vector2 spawnPos,
+	Vector2 hitboxSize,
+	float maxSpeed,
+	float health,
+	float damage,
+	ID2D1SolidColorBrush* brush,
+	std::unique_ptr<AttackController> attackCtr) {
+	std::unique_ptr<Enemies> enemy = std::make_unique<Enemy>();
 	enemy->Init(
-		enemySpawnPosition,
-		enemyHitboxSize,
-		enemyMaxSpeed,
-		enemyHealth,
-		enemyDamage,
-		redBrush.Get(),
-		std::make_unique<EnemyAttackController>()
-	);
-	enemies.push_back(std::move(enemy));
-}
-
-// Temporary
-void Game::InitTemporaryEnemy() {
-	std::unique_ptr<Enemy> enemy = std::make_unique<Enemy>();
-	enemy->Init(
-		Vector2(enemySpawnPosition.x, enemySpawnPosition.y + 100.0f),
-		enemyHitboxSize,
-		enemyMaxSpeed,
-		enemyHealth,
-		enemyDamage,
-		redBrush.Get(),
-		std::make_unique<EnemyAttackController>()
+		spawnPos,
+		hitboxSize,
+		maxSpeed,
+		health,
+		damage,
+		brush,
+		std::move(attackCtr)
+		/*
+			Game's SpawnEnemy()'s attackCtr owns it -> Enemy's Init()'s attackCtr owns it
+			std::unique_ptr is designed to have 1 owner at a time so you cannot create a copy
+			Hence, use std::move(attackCtr) to transfer ownership
+		*/
 	);
 	enemies.push_back(std::move(enemy));
 }
@@ -70,8 +67,26 @@ void Game::Init() {
 	InitRedBrush();
 	InitTimer();
 	InitPlayer();
-	InitEnemy();
-	InitTemporaryEnemy();
+	SpawnEnemy(
+		enemySpawnPosition,
+		enemyHitboxSize,
+		enemyMaxSpeed,
+		enemyHealth,
+		enemyDamage,
+		redBrush.Get(),
+		std::make_unique<EnemyAttackController>()
+	);
+	SpawnEnemy(
+		Vector2(
+			enemySpawnPosition.x,
+			enemySpawnPosition.y + 150.0f),
+		enemyHitboxSize,
+		enemyMaxSpeed,
+		enemyHealth,
+		enemyDamage,
+		redBrush.Get(),
+		std::make_unique<EnemyAttackController>()
+	);
 	InitAttackSystem();
 }
 

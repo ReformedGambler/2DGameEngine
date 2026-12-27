@@ -62,10 +62,9 @@ main									# Main entry point into the game loop
 
 To-do:
 (high-priority)
-* Make Game object automatically update multiple enemies
 * Make Game object set pointers for entities during runtime
 * Re-design entity class system for Player
-* Make DebugRender() function reusable
+* Make DebugRender() function reusable form utilities
 
 (medium-priority)
 * Add functionality of rendering sprites
@@ -77,7 +76,7 @@ To-do:
 * Create a config struct for bullet-patterns
 
 # Normal updates
-1. Made Game object automatically update multiple enemies (tested it by spawning a temporary enemy below the main one)
+1. Modified InitEnemy to SpawnEnemy and be able to spawn any Enemies class object with any initialisation configuration
 
 # Problem updates
 I used Claude to scan through my repo for bugs and improving my understanding of C++.
