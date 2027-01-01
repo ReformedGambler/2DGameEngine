@@ -2,20 +2,15 @@
 #define GAMEENGINE_ENEMIES_H
 
 #include <wrl/client.h>
+
 #include "Core/renderer.h"
 #include "Vector/vector2.h"
+#include "Entities/entities.h"
 #include "Entities/attackcontroller.h"
 
-class Enemies {
+class Enemies : public Entities {
 private:
-	ID2D1SolidColorBrush* brush{ nullptr };
 	std::unique_ptr<AttackController> attackController;
-
-	Vector2 position{};
-	Vector2 hitboxSize{};
-	float maxSpeed{};
-	float health{};
-	float damage{};
 
 public:
 	void Init(
@@ -35,23 +30,10 @@ public:
 		ID2D1SolidColorBrush* b
 	);
 
-	Vector2 GetPosition()	const { return position; }
-	Vector2 GetHitboxSize() const { return hitboxSize; }
-	float GetMaxSpeed()		const { return maxSpeed; }
-	float GetHealth()		const { return health; }
-	float GetDamage()		const { return damage; }
-
 	void UpdateAttackController(float deltaTime);
 
-	void TakeDamage(float damageTaken);
-	void Heal(float healAmount);
-
-	virtual void Update(float deltaTime);
-	virtual void Render();
-
-	void DebugRender();
-
-	virtual ~Enemies() = default;
+	void Update(float deltaTime) override;
+	void Render() override;
 };
 
 #endif

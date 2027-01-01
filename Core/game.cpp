@@ -35,8 +35,8 @@ void Game::SpawnEnemy(
 	float damage,
 	ID2D1SolidColorBrush* brush,
 	std::unique_ptr<AttackController> attackCtr) {
-	std::unique_ptr<Enemies> enemy = std::make_unique<Enemy>();
-	enemy->Init(
+	auto newEnemy = std::make_unique<Enemy>();
+	newEnemy->Init(
 		spawnPos,
 		hitboxSize,
 		maxSpeed,
@@ -45,7 +45,8 @@ void Game::SpawnEnemy(
 		brush,
 		std::move(attackCtr)
 	);
-	enemies.push_back(std::move(enemy));
+	enemies.push_back(newEnemy.get());
+	entities.push_back(std::move(newEnemy));
 }
 
 void Game::InitAttackSystem() {
@@ -55,7 +56,7 @@ void Game::InitAttackSystem() {
 			if (enemy) {
 				enemy->SetAttackControllerConfig(
 					attackSystem.get(),
-					enemy.get(),
+					enemy,
 					player,
 					redBrush.Get()
 				);
@@ -97,15 +98,9 @@ void Game::Init() {
 // Update
 void Game::Update() {
 	UpdateTimer();
-
 	for (auto& entity : entities) {
 		if (entity) {
 			entity->Update(deltaTime);
-		}
-	}
-	for (auto& enemy : enemies) {
-		if (enemy) {
-			enemy->Update(deltaTime);
 		}
 	}
 	if (attackSystem != nullptr) attackSystem->Update(deltaTime);
@@ -124,11 +119,6 @@ void Game::Render() {
 				entity->Render();
 			}
 		}
-		for (auto& enemy : enemies) {
-			if (enemy) {
-				enemy->Render();
-			}
-		}
 		if (attackSystem != nullptr) attackSystem->Render();
 	}
 
@@ -136,11 +126,6 @@ void Game::Render() {
 		for (auto& entity : entities) {
 			if (entity) {
 				entity->DebugRender();
-			}
-		}
-		for (auto& enemy : enemies) {
-			if (enemy) {
-				enemy->DebugRender();
 			}
 		}
 		if (attackSystem != nullptr) attackSystem->DebugRender();

@@ -8,13 +8,9 @@ void Entities::Heal(float healAmount) {
 	health += healAmount;
 }
 
-void Entities::Update(float deltaTime) {
+void Entities::Update(float deltaTime) {}
 
-}
-
-void Entities::Render() {
-
-}
+void Entities::Render() {}
 
 void Entities::DebugRender() {
 	// Fill rectangle configurations

@@ -19,7 +19,6 @@ public:
 
 	Vector2& GetPosition()					  { return position; }
 	Vector2& GetVelocity()					  { return velocity; }
-
 	Vector2 GetHitboxSize()				const { return hitboxSize; }
 	float GetMaxSpeed()					const { return maxSpeed; }
 	float GetHealth()					const { return health; }

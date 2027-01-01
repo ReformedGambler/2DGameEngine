@@ -29,9 +29,10 @@ private:
 	float enemyHealth{ 100.0f };
 	float enemyDamage{ 1.0f };
 
-	Player* player{ nullptr };
+	Player* player{ nullptr };		// Player raw ptr
+	std::vector<Enemies*> enemies;	// List of raw ptrs
+
 	std::vector<std::unique_ptr<Entities>> entities;
-	std::vector<std::unique_ptr<Enemies>> enemies;
 	std::unique_ptr<AttackManagementSystem> attackSystem;
 
 public:
