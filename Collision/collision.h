@@ -1,6 +1,8 @@
 #ifndef GAMEENGINE_COLLISION_H
 #define GAMEENGINE_COLLISION_H
 
+#include <cmath>
+
 class Player;
 class Bullet;
 

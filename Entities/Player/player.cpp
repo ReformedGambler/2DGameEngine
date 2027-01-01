@@ -1,49 +1,28 @@
 #include "Entities/Player/player.h"
 
-Player::Player(
-	Vector2 position,
-	Vector2 hitboxSize,
-	float maxSpeed,
-	float health,
-	float damage)
-	:
-	Entity(position,
-		hitboxSize,
-		maxSpeed,
-		health,
-		damage) {
-	// Initialize brush to solid black brush
-	renderTarget->CreateSolidColorBrush(
-		D2D1::ColorF(D2D1::ColorF::Black),
-		&brush
-	);
-}
-
-void Player::MouseInput() {
-
+void Player::Init(
+	Vector2 Position,
+	Vector2 HitboxSize,
+	float MaxSpeed,
+	float Health,
+	float Damage,
+	ID2D1SolidColorBrush* b,
+	std::unique_ptr<PlayerMovement> pM) {
+	position = Position;
+	hitboxSize = HitboxSize;
+	maxSpeed = MaxSpeed;
+	health = Health;
+	damage = Damage;
+	brush = b;
+	playerMovement = std::move(pM);
 }
 
 void Player::Update(float deltaTime) {
-	PlayerMovement::KeyboardInput(deltaTime, *this);
+	if (playerMovement) {
+		playerMovement->UpdatePlayerMovement(deltaTime, *this);
+	}
 }
 
 void Player::Render() {
 
-}
-
-void Player::DebugRender() {
-	// Fill rectangle configurations
-	D2D1_RECT_F rect = D2D1::RectF(
-		position.x,
-		position.y,
-		position.x + hitboxSize.x,
-		position.y + hitboxSize.y
-	);
-
-	// Draw rectangle
-	renderTarget->DrawRectangle(
-		rect,
-		brush,
-		1.0f
-	);
 }

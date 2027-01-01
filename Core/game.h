@@ -4,42 +4,38 @@
 #include "Core/update.h"
 #include "Core/renderer.h"
 
-#include "Entities/Enemy/enemy.h"
-#include "Entities/Enemy/Attacks/enemyattackcontroller.h"
-
 #include "Entities/Player/player.h"
 
+#include "Entities/Enemy/enemy.h"
+#include "Entities/Enemy/Attacks/enemyattackcontroller.h"
 
 class Game {
 private:
 	Microsoft::WRL::ComPtr<ID2D1SolidColorBrush> redBrush{ nullptr };
+	Microsoft::WRL::ComPtr<ID2D1SolidColorBrush> blackBrush{ nullptr };
 	
-	// Rendering Configuration
 	bool render{ false };
 	bool debugRender{ true };
 
-	// Spawn Initialisation of Player
 	Vector2 playerSpawnPosition{ 615.0f, 600.0f };
 	Vector2 playerHitboxSize{ 20, 40 };
 	float playerMaxSpeed{ 175.0f };
 	float playerHealth{ 100.0f };
 	float playerDamage{ 1.0f };
 
-	// Spawn Initialisation of Enemy
 	Vector2 enemySpawnPosition{ 605.0f, 300.0f };
 	Vector2 enemyHitboxSize{ 40.0f, 40.0f };
 	float enemyMaxSpeed{ 200.0f };
 	float enemyHealth{ 100.0f };
 	float enemyDamage{ 1.0f };
 
-	// Smart Pointers
+	Player* player{ nullptr };
+	std::vector<std::unique_ptr<Entities>> entities;
 	std::vector<std::unique_ptr<Enemies>> enemies;
-	std::unique_ptr<Player> player;
 	std::unique_ptr<AttackManagementSystem> attackSystem;
-	
-public:
-	void InitRedBrush();
 
+public:
+	void InitBrushes();
 	void InitPlayer();
 	void SpawnEnemy(
 		Vector2 spawnPos,

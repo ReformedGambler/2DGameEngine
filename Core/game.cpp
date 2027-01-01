@@ -1,21 +1,30 @@
 #include "Core/game.h"
 
-void Game::InitRedBrush() {
-	// Initialize brush to solid red brush
+void Game::InitBrushes() {
 	renderTarget->CreateSolidColorBrush(
 		D2D1::ColorF(D2D1::ColorF::Red),
 		redBrush.GetAddressOf()
 	);
+
+	renderTarget->CreateSolidColorBrush(
+		D2D1::ColorF(D2D1::ColorF::Black),
+		blackBrush.GetAddressOf()
+	);
 }
 
 void Game::InitPlayer() {
-	player = std::make_unique<Player>(
+	auto newPlayer = std::make_unique<Player>();
+	newPlayer->Init(
 		playerSpawnPosition,
 		playerHitboxSize,
 		playerMaxSpeed,
 		playerHealth,
-		playerDamage
+		playerDamage,
+		blackBrush.Get(),
+		std::make_unique<PlayerMovement>()
 	);
+	player = newPlayer.get();
+	entities.push_back(std::move(newPlayer));
 }
 
 void Game::SpawnEnemy(
@@ -35,11 +44,6 @@ void Game::SpawnEnemy(
 		damage,
 		brush,
 		std::move(attackCtr)
-		/*
-			Game's SpawnEnemy()'s attackCtr owns it -> Enemy's Init()'s attackCtr owns it
-			std::unique_ptr is designed to have 1 owner at a time so you cannot create a copy
-			Hence, use std::move(attackCtr) to transfer ownership
-		*/
 	);
 	enemies.push_back(std::move(enemy));
 }
@@ -52,7 +56,7 @@ void Game::InitAttackSystem() {
 				enemy->SetAttackControllerConfig(
 					attackSystem.get(),
 					enemy.get(),
-					player.get(),
+					player,
 					redBrush.Get()
 				);
 			}
@@ -64,7 +68,7 @@ void Game::InitAttackSystem() {
 
 // Init
 void Game::Init() {
-	InitRedBrush();
+	InitBrushes();
 	InitTimer();
 	InitPlayer();
 	SpawnEnemy(
@@ -94,7 +98,11 @@ void Game::Init() {
 void Game::Update() {
 	UpdateTimer();
 
-	if (player != nullptr) player->Update(deltaTime);
+	for (auto& entity : entities) {
+		if (entity) {
+			entity->Update(deltaTime);
+		}
+	}
 	for (auto& enemy : enemies) {
 		if (enemy) {
 			enemy->Update(deltaTime);
@@ -111,7 +119,11 @@ void Game::Render() {
 	WhiteBackground();
 
 	if (render) {
-		if (player != nullptr) player->Render();
+		for (auto& entity : entities) {
+			if (entity) {
+				entity->Render();
+			}
+		}
 		for (auto& enemy : enemies) {
 			if (enemy) {
 				enemy->Render();
@@ -121,7 +133,11 @@ void Game::Render() {
 	}
 
 	if (debugRender) {
-		if (player != nullptr) player->DebugRender();
+		for (auto& entity : entities) {
+			if (entity) {
+				entity->DebugRender();
+			}
+		}
 		for (auto& enemy : enemies) {
 			if (enemy) {
 				enemy->DebugRender();

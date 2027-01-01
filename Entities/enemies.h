@@ -32,14 +32,8 @@ public:
 		AttackManagementSystem* attackSystem,
 		Enemies* o,
 		Player* p,
-		ID2D1SolidColorBrush* b) {
-		attackController->SetAttackControllerConfig(
-			attackSystem,
-			o,
-			p,
-			b
-		);
-	}
+		ID2D1SolidColorBrush* b
+	);
 
 	Vector2 GetPosition()	const { return position; }
 	Vector2 GetHitboxSize() const { return hitboxSize; }
@@ -47,10 +41,10 @@ public:
 	float GetHealth()		const { return health; }
 	float GetDamage()		const { return damage; }
 
+	void UpdateAttackController(float deltaTime);
+
 	void TakeDamage(float damageTaken);
 	void Heal(float healAmount);
-
-	void UpdateAttackController(float deltaTime);
 
 	virtual void Update(float deltaTime);
 	virtual void Render();

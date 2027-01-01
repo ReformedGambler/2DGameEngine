@@ -62,32 +62,83 @@ main									# Main entry point into the game loop
 
 To-do:
 (high-priority)
-* Make Game object set pointers for entities during runtime
-* Re-design entity class system for Player
-* Make DebugRender() function reusable form utilities
+* Make Enemies Update(), Render(), and DebugRender() polymorphically through Entities
+* Make DebugRender() function reusable in Utilities
 
 (medium-priority)
 * Add functionality of rendering sprites
 * Add functionality of rendering animations
+* Make Game object set pointers for entities during runtime
 
 (low-priority)
-* Add Player destructor
 * Work on making spiral bullet-pattern to work
 * Create a config struct for bullet-patterns
 
 # Normal updates
-1. Modified InitEnemy to SpawnEnemy and be able to spawn any Enemies class object with any initialisation configuration
+1. Modified Entities class in preparation for a centralised place to update all entities
+2. Modified PlayerMovement namespace into a class object and now stores player's acceleration and maxFlightSpeed etc
+3. Modified InitRedBrush() into InitBrushes() and it now initialises both red and black brushes
+4. Commented out diagonal speed equaliser in PlayerMovement because it does nothing
 
 # Problem updates
-I used Claude to scan through my repo for bugs and improving my understanding of C++.
-
-1. ...
+1. Variable Shadowing & Access
 ```
-Problem: ...
-Example: ...
-Explanation: ...
-Solution: ...
-Outcome: ...
+Problem:
+In "game.h", I declared std::unique_ptr<Player> player; but inside of Game::InitPlayer(), I created a new
+local variable named player, rather than assign it to Game::player. Hence, my Game::player remains a nullptr.
+
+Example:
+"game.h"
+	std::vector<std::unique_ptr<Entities>> entities;
+	std::vector<std::unique_ptr<Enemies>> enemies;
+	std::unique_ptr<Player> player;
+"game.cpp"
+	void Game::InitPlayer() {
+		std::unique_ptr<Player> player = std::make_unique<Player>();
+		player->Init(
+			playerSpawnPosition,
+			playerHitboxSize,
+			playerMaxSpeed,
+			playerHealth,
+			playerDamage,
+			blackBrush.Get(),
+			std::make_unique<PlayerMovement>()
+		);
+		entities.push_back(std::move(player));
+	}
+
+Explanation:
+std::unique_ptr<Player> player = std::make_unique<Player>(); creates a new local variable in Game::InitPlayer()'s
+scope, since I did not a constructor, I have to create the Player object first. Then I initialise its properties.
+Next, I move the ownership over to entities smart ptr vector. However, this causes my Game::player to still be nullptr.
+What I need is entities having ownership over the player while having access to it at the same time.
+
+Solution:
+Create a Player* player{ nullptr }; raw ptr. Then move ownership to entities.
+"game.h"
+	Player* player{ nullptr };
+	std::vector<std::unique_ptr<Entities>> entities;
+	std::vector<std::unique_ptr<Enemies>> enemies;
+	std::unique_ptr<AttackManagementSystem> attackSystem;
+"game.cpp"
+	void Game::InitPlayer() {
+		auto newPlayer = std::make_unique<Player>();
+		newPlayer->Init(
+			playerSpawnPosition,
+			playerHitboxSize,
+			playerMaxSpeed,
+			playerHealth,
+			playerDamage,
+			blackBrush.Get(),
+			std::make_unique<PlayerMovement>()
+		);
+		player = newPlayer.get();
+		entities.push_back(std::move(newPlayer));
+	}
+
+Outcome:
+I can now Update(), Render(), and DebugRender() all entities in a centralised area. I can also still have
+access to player.
 ```
 
 # Extra (for portfolio)

@@ -22,8 +22,8 @@ add_executable(GameEngine2D WIN32
 	Vector/vector2.cpp
 	Vector/vector2.h
 
-	Entities/entity.cpp
-	Entities/entity.h
+	"Entities/entities.cpp"
+	"Entities/entities.h"
 
 	Entities/Player/player.cpp
 	Entities/Player/player.h

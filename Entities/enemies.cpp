@@ -1,11 +1,5 @@
 #include "Entities/enemies.h"
 
-void Enemies::UpdateAttackController(float deltaTime) {
-	if (attackController) {
-		attackController->Update(deltaTime);
-	}
-}
-
 void Enemies::Init(
 	Vector2 Position,
 	Vector2 HitboxSize,
@@ -21,6 +15,25 @@ void Enemies::Init(
 	damage = Damage;
 	brush = b;
 	attackController = std::move(attackCtr);
+}
+
+void Enemies::SetAttackControllerConfig(
+	AttackManagementSystem* attackSystem,
+	Enemies* o,
+	Player* p,
+	ID2D1SolidColorBrush* b) {
+	attackController->SetAttackControllerConfig(
+		attackSystem,
+		o,
+		p,
+		b
+	);
+}
+
+void Enemies::UpdateAttackController(float deltaTime) {
+	if (attackController) {
+		attackController->Update(deltaTime);
+	}
 }
 
 void Enemies::TakeDamage(float damageTaken) {
